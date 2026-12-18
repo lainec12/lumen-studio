@@ -133,12 +133,12 @@ function smartApproxMasks(result,w,h){
  return {masks,face:f};
 }
 function smartSegMasks(bytes,sw,sh,w,h){
- const masks={};for(const [name,id] of [["hair",1],["clothes",4],["background",0]]){const a=new Uint8Array(bytes.length);let n=0;for(let i=0;i<a.length;i++)if(bytes[i]===id){a[i]=255;n++}if(n<a.length*.002)continue;const m=smartByteMask(a,sw,sh,1);masks[name]=smartMask(w,h,c=>c.drawImage(m,0,0,w,h),1.1)}
+ const masks={};for(const [name,id] of [["hair",1],["clothes",4],["background",0],["bodySkin",2],["faceSkin",3]]){const a=new Uint8Array(bytes.length);let n=0;for(let i=0;i<a.length;i++)if(bytes[i]===id){a[i]=255;n++}if(n<a.length*.002)continue;const m=smartByteMask(a,sw,sh,1);masks[name]=smartMask(w,h,c=>c.drawImage(m,0,0,w,h),1.1)}
  return masks;
 }
 function smartVisible(){return tab==="beauty"&&!smart.manual}
 function smartCurrent(id,seq){return smart.id===id&&smart.seq===seq&&layer()?.id===id}
-function smartUpdate(){if(smartVisible())renderTools();render()}
+function smartUpdate(){if(smartVisible()||(typeof maskTab==="function"&&maskTab()&&!ms.drag&&!ms.busy))renderTools();render()}
 function smartReset(l){smart.seq++;smart.id=l?.id||null;smart.src=l?.src||null;smart.model=null;smart.pending=false;smart.phase="";smart.warning="";smart.preview=null;smart.previewBase=null;smart.show=false;smart.look=null;smart.faceIndex=0}
 function smartSelectRegion(region){if(!SMART_EFFECTS[region])return;smartCancelPreview();smart.region=region;smart.effect=SMART_EFFECTS[region][0][0];smart.color=SMART_DEFAULTS[region];smart.strength=region==="background"?45:region==="hair"?65:48;smart.look=null;smart.show=true;renderTools();renderBeautyGuide()}
 function smartCancelPreview(){cancelAnimationFrame(smart.frame);smart.frame=0;smart.preview=null;smart.previewBase=null;if(smartVisible())render()}
@@ -166,7 +166,7 @@ function smartEnsure(force=false){
   ]);
   if(!smartCurrent(id,seq))return;
   if(mesh?.length){const faces=mesh.slice().sort((a,b)=>Math.abs(b[454].x-b[234].x)-Math.abs(a[454].x-a[234].x));smart.model={...smartMeshMasks(faces[0],w,h),w,h,faces,engine:"precise"}}
-  if(segs){if(!smart.model)smart.model={masks:{},w,h,faces:[],engine:"segmentation"};Object.assign(smart.model.masks,smartSegMasks(segs.bytes,segs.w,segs.h,w,h));smart.model.segmented=true}
+  if(segs){if(!smart.model)smart.model={masks:{},w,h,faces:[],engine:"segmentation"};Object.assign(smart.model.masks,smartSegMasks(segs.bytes,segs.w,segs.h,w,h));if(!smart.model.masks.skin&&smart.model.masks.faceSkin)smart.model.masks.skin=smart.model.masks.faceSkin;smart.model.segmented=true}
   smart.pending=false;smartModelFailed=errors===2;smart.phase=smart.model?.engine==="precise"?"Rosto identificado":smart.model?.engine==="segmentation"?"Regiões identificadas":smart.model?"Áreas aproximadas identificadas":"Nenhuma área identificada";
   smart.warning=smart.model?.engine==="approximate"?"A detecção facial é aproximada: confira a seleção antes de aplicar.":!smart.model?"Não encontrei um rosto com segurança. Você ainda pode usar os pincéis.":errors?"Algumas regiões podem não estar disponíveis.":"";
   if(smart.model&&!smart.model.masks[smart.region]){smart.region=SMART_REGIONS.find(r=>smart.model.masks[r[0]])?.[0]||"skin";smart.effect=SMART_EFFECTS[smart.region][0][0];smart.color=SMART_DEFAULTS[smart.region]}

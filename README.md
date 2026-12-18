@@ -1,19 +1,15 @@
-# Lúmen Studio
+# Lúmen Studio — edição profissional, versão 5
+Editor independente, gratuito e sem marca-d'água. Não usa APIs pagas ou a assinatura do ChatGPT. Abra index.html ou lumen-offline.html no navegador moderno. O segundo arquivo contém todos os módulos e funciona sem conexão; os detectores externos de visão só são tentados na versão web conectada. Fotos e projetos são processados e guardados localmente no navegador.
 
-Estúdio independente de edição de fotografias, desenvolvido em HTML, CSS e JavaScript.
+## Ferramentas novas
+- Óptica manual: distorção radial, perspectiva, aberração cromática e compensação de bordas.
+- Curvas RGB por faixa tonal, gradação de sombras/meios-tons/luzes, LUT .cube 1D e 3D, mapeamento tonal HDR e fusão de exposições alinhadas (saída SDR).
+- Máscaras: pessoa/fundo/céu/pele/cabelo/roupa/olhos/lábios conforme identificação disponível; seleção por cor conectada, pincel adicionar/subtrair, radial/retangular/linear, inversão, borda suavizada.
+- Efeitos locais: Dodge & Burn, nitidez, suavização, separação simplificada de frequências, cor, reflexos, desfoque, transparência, troca por fundo sólido e preenchimento de manchas/objetos por vizinhança.
+- Restauração: contraste de fotos desbotadas, redução de ruído, nitidez, ampliação interpolada 2×/4×, colorização artística estimada.
+- Fluxo: comparação antes/depois, sincronização de ajustes globais, presets próprios JSON e leitura de alguns ajustes básicos XMP; histórico por foto no projeto aberto.
+- TIFF RGBA 8 bits sem compressão, PNG/JPG/WebP; conversão e ajustes de fotos em lote via ZIP.
+- RAW: leitura experimental de DNG Bayer não comprimido 8/16 bits (revelação básica para RGB 8 bits); demais RAW compatíveis podem fornecer apenas JPEG embutido, explicitamente identificado. Não é um revelador RAW universal.
 
-## Como usar
-- Online: abra o endereço do GitHub Pages após a publicação.
-- Offline: abra `lumen-offline.html` diretamente no navegador. Não precisa instalar nada nem entrar em uma conta do ChatGPT.
-- Hospedagem estática: publique o conteúdo desta pasta na raiz do servidor.
-
-As imagens e os projetos são processados no navegador. Não há API paga ou servidor de edição. Projetos salvos no navegador pertencem ao endereço em que foram criados; exporte-os no formato .lumen e importe na nova versão para transferi-los.
-
-## Publicar no GitHub Pages
-Crie um repositório público, envie os arquivos desta pasta e, em Settings > Pages, selecione Deploy from a branch, main, / (root), e Save.
-
-## Edição inteligente
-Ao importar uma fotografia, o editor detecta regiões automaticamente. A detecção online utiliza os modelos MediaPipe Face Landmarker e Image Segmenter (código e pesos públicos, sem cobrança por uso). As inferências são realizadas no navegador; somente código e pesos são obtidos dos servidores jsDelivr e Google, não as fotos. Sem conexão, a detecção local de cor e contraste é aproximada; confira as áreas destacadas antes de aplicar. A detecção pode falhar com rostos de perfil, pouca luz ou máscaras. O modo manual permanece disponível.
-
-## Revelação profissional
-O painel Revelar oferece histograma RGB e avisos de clipping, exposição, sombras, realces, brancos, pretos, temperatura, matiz, vivacidade, saturação, misturador HSL por oito cores, curva tonal, claridade, textura, nitidez, redução de ruído, vinheta e granulação. Os ajustes são não destrutivos e guardados nos projetos. A recuperação de luz estourada reduz a intensidade luminosa; não inventa informação que a câmera deixou de registrar.
+## Limites
+Máscaras por modelo de visão dependem do carregamento de modelos gratuitos externos; fallback local aproximado e edição manual disponíveis. Revise a área destacada. Retoques de pixels salvam uma versão rasterizada e preservam a origem para comparação e o histórico de desfazer. Preenchimento por vizinhos não é remoção generativa; colorização é aproximada. Não recupera informação totalmente perdida por estouro, desfoque ou compressão. Resolução de trabalho limitada a 6000 px e limites de memória dependem do dispositivo. Projetos antigos permanecem compatíveis. 
