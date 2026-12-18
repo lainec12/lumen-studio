@@ -8,12 +8,27 @@ nav,.toolpanel,.inspector,#layers,.viewport{scrollbar-width:thin;scrollbar-color
 /* Local beauty workspace */
 .beauty-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--input);border-radius:9px;padding:4px;margin-bottom:14px}.beauty-tabs button{padding:9px 3px;font-size:12px;font-weight:650;color:var(--muted);min-width:0}.beauty-tabs button.selected{color:var(--accent);background:var(--panel);box-shadow:0 1px 5px #0003}.beauty-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:14px}.beauty-tool{background:var(--panel2);border:1px solid var(--line);display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;padding:9px 4px;white-space:normal;text-align:center;min-height:48px}.beauty-tool.active{border-color:var(--accent);color:var(--accent);background:#9d82ff18}.beauty-tool b{font-size:11px;line-height:1.3;font-weight:600}.beauty-tool>span{display:flex;align-items:center;justify-content:center}.beauty-tool>span i{width:13px;height:13px;border:1px solid #ffffff4d;border-radius:50%;display:block}.beauty-tool>small{display:none}.beauty-tool:not(:has(i))>span{display:none}.beauty-controls{padding:12px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;margin:0 0 15px}.beauty-controls h3{margin:0 0 5px;color:var(--accent);font-size:14px}.beauty-controls p{font-size:11px;color:var(--muted);line-height:1.45;margin:0 0 13px}.beauty-controls .field{margin:12px 0}.beauty-palette{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.beauty-palette button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:3px 2px 4px;white-space:normal;min-width:0;border:1px solid transparent}.beauty-palette button.active{background:var(--panel2);border-color:var(--accent)}.beauty-palette button span{width:30px;height:30px;border-radius:50%;display:block;border:1px solid #ffffff45;box-shadow:0 1px 4px #0003}.beauty-palette button small{color:var(--muted);font-size:9px;line-height:1.15;text-align:center}.beauty-palette button.active small{color:var(--accent)}.beauty-callout{border:1px solid #a48cff50;border-radius:9px;background:#9d82ff0a;padding:12px}.beauty-callout>b{font-size:14px;color:var(--accent)}.beauty-callout p{font-size:12px;color:var(--muted);line-height:1.5;margin:7px 0 13px}.beauty-steps{display:flex;flex-direction:column;gap:8px}.beauty-steps>div{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:11px;line-height:1.3}.beauty-steps>div span{display:grid;place-items:center;flex-shrink:0;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;font-weight:700}.beauty-steps .current{color:var(--text)}.beauty-steps .current span{background:var(--accent);color:#191424}.beauty-steps .done span{background:#5b8a78;color:white;border-color:transparent}.beauty-callout button{margin-top:13px;font-size:11px;white-space:normal}.makeup-looks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.makeup-look{display:flex;flex-direction:column;align-items:stretch;gap:6px;border:1px solid var(--line);background:var(--panel2);padding:7px;white-space:normal;text-align:left}.makeup-swatches{display:grid;grid-template-columns:repeat(4,1fr);height:35px;border-radius:5px;overflow:hidden}.makeup-swatches i{display:block;min-width:0}.makeup-look b{font-size:12px;line-height:1.3}.makeup-look small{font-size:10px;line-height:1.35;color:var(--muted)}#beautyCursor{position:absolute;pointer-events:none;transform:translate(-50%,-50%);border:1.5px dashed white;border-radius:50%;box-shadow:0 0 0 1px #17171d90;z-index:7}#beautyCursor:after{content:"";position:absolute;top:50%;left:50%;width:4px;height:4px;background:white;border:1px solid #333;border-radius:50%;transform:translate(-50%,-50%)}#beautyGuide{position:absolute;inset:0;pointer-events:none;z-index:8}#beautyGuide span{position:absolute;transform:translate(-50%,-50%);width:22px;height:22px;border:2px solid #fff;border-radius:50%;background:#a281ff;color:#171322;display:grid;place-items:center;font-size:11px;font-weight:800;box-shadow:0 2px 8px #0008}@media(max-width:760px){.beauty-tool{min-height:42px;padding:5px 3px}.beauty-tool b{font-size:10px}.beauty-palette{grid-template-columns:repeat(3,minmax(0,1fr))}.beauty-palette button span{width:25px;height:25px}.makeup-looks{grid-template-columns:1fr}.beauty-tabs button{font-size:11px}}
 .beauty-tabs{position:sticky;top:0;z-index:5;box-shadow:0 4px 12px #0002}.beauty-tool:disabled{opacity:.5}.beauty-callout [data-beauty-toggle-guide]{margin-top:4px;min-height:32px;padding:6px}.beauty-controls .field label{color:var(--muted)}
+
+/* Smart editing workspace */
+#smartOverlay{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4}
+#smartOverlay[hidden]{display:none}
+.smart-intro{padding:15px 12px 13px;border:1px solid var(--line,#3a3a46);border-radius:12px;background:linear-gradient(135deg,rgba(151,111,255,.12),rgba(151,111,255,.035));margin-bottom:13px}
+.smart-intro p{font-size:12px;color:var(--muted,#9699aa);line-height:1.45;margin:6px 0 0}.smart-intro small,.smart-privacy{display:block;font-size:10px;color:var(--muted,#9699aa);margin-top:7px}
+.smart-status{display:flex;align-items:center;gap:8px;font-size:13px}.smart-status i{height:9px;width:9px;background:#91919b;border-radius:50%;flex:none}.smart-status .found{background:#67d8a7;box-shadow:0 0 0 4px #67d8a71f}.smart-status .working{background:#ba9aff;animation:smartPulse 1.25s infinite}@keyframes smartPulse{50%{opacity:.4}}
+.smart-warning{font-size:11px;color:#d3aa72;line-height:1.4;margin:0 0 10px}.smart-section-title{display:flex;align-items:center;justify-content:space-between;gap:4px;margin:15px 0 8px;font-size:13px}.smart-section-title>button{color:#b99bff;font-size:10px;border:0;background:transparent;padding:5px 0;cursor:pointer}.smart-section-title>button:disabled{opacity:.45}
+.smart-region-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px}.smart-region{min-height:64px;text-align:left;border:1px solid var(--line,#383943);background:var(--panel2,#22242e);border-radius:9px;padding:9px;cursor:pointer;display:flex;flex-direction:column;justify-content:center;gap:4px;color:var(--text,#eee)}.smart-region b{font-size:12px}.smart-region small{font-size:10px;line-height:1.2;color:var(--muted,#9ca0ae)}.smart-region.active,.smart-effects button.active,.smart-looks button.active{border-color:#ac91ff;background:#9c75ff20;box-shadow:inset 0 0 0 1px #ac91ff36}.smart-region:disabled{opacity:.33;cursor:not-allowed}.smart-effects{display:flex;flex-wrap:wrap;gap:6px}.smart-effects button{background:var(--panel2,#252732);border:1px solid var(--line,#40414b);padding:7px 9px;font-size:11px;border-radius:8px;color:var(--text,#eee)}
+.smart-colors{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:8px 0}.smart-colors button{width:100%;aspect-ratio:1;border-radius:50%;border:2px solid transparent;background:var(--swatch);padding:0;min-height:19px}.smart-colors button.active{outline:2px solid #b99bff;outline-offset:1px}
+.smart-slider{display:block;margin:15px 0 12px;font-size:12px}.smart-slider>span{display:flex;justify-content:space-between;margin-bottom:7px}.smart-slider input{width:100%;accent-color:#a78bfa}.smart-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0}
+.smart-looks{display:grid;grid-template-columns:1fr 1fr;gap:7px}.smart-looks button{display:flex;align-items:center;flex-direction:column;gap:6px;padding:9px 4px;background:var(--panel2,#252732);border:1px solid var(--line,#40414b);border-radius:9px;color:var(--text,#eee);font-size:10px}.smart-looks span{display:flex;gap:3px}.smart-looks i{width:17px;height:17px;border-radius:50%;display:block}
+.smart-bottom{margin-top:17px;display:grid;gap:7px}.smart-return{margin-bottom:12px}.smart-label{display:block;margin:8px 0;font-size:11px}#smartFace{width:100%;padding:8px}
+
+.smart-quick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:10px}.smart-quick button{white-space:normal;border:1px solid var(--accent);border-radius:8px;font-size:11px;padding:9px 4px;background:#9c75ff15;color:var(--text)}.smart-region{white-space:normal;min-width:0}.smart-section-title{flex-wrap:wrap}
 </style></head><body>
 <header class="top"><div class="brand"><span class="brandmark"><span></span><span></span><span></span><span></span></span><div><b>LÚMEN<span> studio</span></b><small>EDITOR CRIATIVO</small></div></div><div class="top-center"><input id="projectName" value="Projeto sem título" aria-label="Nome do projeto"><span id="saveStatus" class="muted">Salvo neste dispositivo</span></div><div class="top-actions"><button id="undo" title="Desfazer (Ctrl+Z)" class="iconbtn">↶</button><button id="redo" title="Refazer (Ctrl+Shift+Z)" class="iconbtn">↷</button><button id="theme" title="Alternar tema" class="iconbtn">☼</button><button id="projects" class="secondary">Projetos</button><button id="save" class="secondary">Salvar</button><button id="export" class="primary"><span>⇩</span> Exportar</button></div></header>
 <main class="workspace">
 <nav id="rail" aria-label="Ferramentas"></nav>
 <aside class="toolpanel"><div class="panelhead"><h2 id="panelTitle">Importar</h2><span id="panelHint">Comece a criar</span></div><section id="tools"></section></aside>
-<section class="center"><div class="stagebar"><div><span class="dot"></span><span id="sizeText">1600 × 1000 px</span></div><div class="stage-actions"><button id="compare" class="mini" title="Ver foto original">◐ Original</button><button id="fit" class="mini">Ajustar à tela</button></div></div><div id="viewport" class="viewport"><div class="workarea" id="workarea"><div id="canvasWrap" class="canvas-wrap"><canvas id="canvas" width="1600" height="1000"></canvas><div id="beautyCursor" hidden></div><div id="beautyGuide" hidden></div><div id="selection" class="selection" hidden><span class="nw"></span><span class="ne"></span><span class="sw"></span><span class="se" data-handle="resize"></span></div><div id="welcome" class="welcome"><div class="welcome-art"><div class="photo-card back"><span></span></div><div class="photo-card front"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div></div><div class="plus-bubble">+</div></div><h1>Seu olhar, sem limites.</h1><p>Importe uma foto ou comece do zero.<br>Crie, explore e transforme suas ideias.</p><button id="welcomeImport" class="primary">+ Importar fotografias</button><button id="welcomeBlank" class="textbtn">Começar com tela em branco</button><small>Arraste imagens para cá · JPG, PNG, WEBP, GIF</small></div></div></div></div><div class="bottom"><div class="bottomleft"><button id="zoomOut" class="iconbtn">−</button><input id="zoom" type="range" min="10" max="180" value="70" aria-label="Zoom"><button id="zoomIn" class="iconbtn">+</button><span id="zoomLabel">70%</span></div><span class="privacy">◉ Edição local · Suas fotos ficam com você</span></div></section>
+<section class="center"><div class="stagebar"><div><span class="dot"></span><span id="sizeText">1600 × 1000 px</span></div><div class="stage-actions"><button id="compare" class="mini" title="Ver foto original">◐ Original</button><button id="fit" class="mini">Ajustar à tela</button></div></div><div id="viewport" class="viewport"><div class="workarea" id="workarea"><div id="canvasWrap" class="canvas-wrap"><canvas id="canvas" width="1600" height="1000"></canvas><canvas id="smartOverlay" hidden></canvas><div id="beautyCursor" hidden></div><div id="beautyGuide" hidden></div><div id="selection" class="selection" hidden><span class="nw"></span><span class="ne"></span><span class="sw"></span><span class="se" data-handle="resize"></span></div><div id="welcome" class="welcome"><div class="welcome-art"><div class="photo-card back"><span></span></div><div class="photo-card front"><div class="sun"></div><div class="mountain m1"></div><div class="mountain m2"></div></div><div class="plus-bubble">+</div></div><h1>Seu olhar, sem limites.</h1><p>Importe uma foto ou comece do zero.<br>Crie, explore e transforme suas ideias.</p><button id="welcomeImport" class="primary">+ Importar fotografias</button><button id="welcomeBlank" class="textbtn">Começar com tela em branco</button><small>Arraste imagens para cá · JPG, PNG, WEBP, GIF</small></div></div></div></div><div class="bottom"><div class="bottomleft"><button id="zoomOut" class="iconbtn">−</button><input id="zoom" type="range" min="10" max="180" value="70" aria-label="Zoom"><button id="zoomIn" class="iconbtn">+</button><span id="zoomLabel">70%</span></div><span class="privacy">◉ Edição local · Suas fotos ficam com você</span></div></section>
 <aside class="inspector"><div class="panelhead"><h2>Camadas</h2><button class="iconbtn" id="addLayer" title="Adicionar imagem">+</button></div><div class="layer-toolbar"><button id="up" title="Subir camada">↑</button><button id="down" title="Descer camada">↓</button><button id="duplicate" title="Duplicar camada">⧉</button><button id="delete" title="Excluir camada">⌫</button></div><div id="layers"></div><div id="properties" class="properties"></div><div class="inspector-foot"><b>Lúmen Studio</b><span>Sem assinatura do editor. Sem marcas-d'água.</span></div></aside></main>
 <input id="fileInput" type="file" accept="image/*" multiple hidden><input id="batchInput" type="file" accept="image/*" multiple hidden><input id="projectInput" type="file" accept=".json,.lumen" hidden><div id="toast" role="status"></div>
 <dialog id="modal"><div class="modaltop"><h2 id="modalTitle"></h2><button id="closeModal" class="iconbtn">×</button></div><div id="modalBody"></div></dialog>
@@ -102,8 +117,7 @@ const COMPOSITION_LIBRARY = [
  {name:"Cartão de aniversário",desc:"Cartão alegre com título comemorativo",w:1080,h:1350,bg:"#f4d4a5",accent:"#6d3e42",photo:[.095,.20,.81,.58],title:[.5,.11,.9,.064,"FELIZ ANIVERSÁRIO","Arial"],subtitle:[.5,.88,.9,.025,"Que seu dia seja incrível!","Georgia"],frame:true},
  {name:"Revista anos 90",desc:"Design retrô, contraste e tipografia forte",w:1080,h:1350,bg:"#d3d79b",accent:"#352f32",photo:[.065,.19,.87,.65],title:[.5,.082,.9,.085,"RETRO CLUB","Impact"],subtitle:[.5,.91,.9,.024,"EDIÇÃO DE COLECIONADOR","Courier New"]}
 ];
-
-"use strict";
+</script><script>"use strict";
 /* Lúmen Beauty: tools operate on pixels in the user's browser. No remote model or image upload. */
 const BEAUTY_TOOLS={
  face:[
@@ -174,8 +188,9 @@ const beautyState={section:"face",tool:"smooth",size:9,strength:38,feather:72,co
 let beautyDraft=null,beautyBusy=false,beautyApplying=false,beautyPendingLook=null,beautyRevision=0,beautyRenderFrame=0;
 const currentBeautyTool=()=>Object.values(BEAUTY_TOOLS).flat().find(t=>t[0]===beautyState.tool)||BEAUTY_TOOLS.face[0];
 function beautyPanel(){
+ if(!smart.manual)return smartPanel();
  const l=layer(),photo=l?.type==="image",section=beautyState.section,tool=currentBeautyTool();if(beautyState.guideLayer!==l?.id){beautyState.points=[];beautyState.guideLayer=l?.id||null;beautyState.guideBase=null;beautyState.guideAppliedSrc=null;beautyState.lastLook=null;beautyState.guideVisible=true;}
- let html=`<div class="beauty-tabs">${[["face","Rosto"],["makeup","Maquiagem"],["hair","Cabelo"],["looks","Looks"]].map(([id,name])=>`<button data-beauty-section="${id}" class="${section===id?"selected":""}">${name}</button>`).join("")}</div>`;
+ let html=`<button data-smart-auto class="primary wide smart-return">Voltar à edição automática</button><div class="beauty-tabs">${[["face","Rosto"],["makeup","Maquiagem"],["hair","Cabelo"],["looks","Looks"]].map(([id,name])=>`<button data-beauty-section="${id}" class="${section===id?"selected":""}">${name}</button>`).join("")}</div>`;
  if(!photo){html+=note("Importe ou selecione uma fotografia para editar. Os efeitos são aplicados manualmente na área escolhida.")+btn("import","＋ Importar fotografia","wide");}
  if(section==="looks"){
   const steps=["Centro do olho à esquerda da foto","Centro do olho à direita da foto","Centro dos lábios"],points=beautyState.points;
@@ -193,9 +208,9 @@ function beautyPanel(){
 function setBeautySection(section){if(!["face","makeup","hair","looks"].includes(section)||beautyBusy)return;if(beautyState.section!==section){beautyState.strength=({face:38,makeup:60,hair:66,looks:80})[section];beautyState.size=section==="hair"?14:section==="makeup"?6:9}beautyState.section=section;const item=BEAUTY_TOOLS[section]?.[0];if(item){beautyState.tool=item[0];if(item[3])beautyState.color=item[3]}mode=section==="looks"?"beauty-guide":"beauty";canvas.style.cursor="crosshair";renderTools();document.querySelector(".toolpanel").scrollTop=0;renderBeautyGuide()}
 function chooseBeautyTool(id){let item=BEAUTY_TOOLS[beautyState.section]?.find(t=>t[0]===id);if(!item||beautyBusy)return;beautyState.tool=id;if(item[3])beautyState.color=item[3];mode="beauty";renderTools();if($("beautyColor"))$("beautyColor").value=beautyState.color}
 function setBeautyColor(c){if(!/^#[0-9a-f]{6}$/i.test(c))return;beautyState.color=c;if($("beautyColor"))$("beautyColor").value=c;document.querySelectorAll("[data-beauty-color]").forEach(b=>b.classList.toggle("active",b.dataset.beautyColor.toLowerCase()===c.toLowerCase()))}
-function renderBeautyGuide(){const overlay=$("beautyGuide"),cursor=$("beautyCursor");if(!overlay||!cursor)return;const l=layer();if(tab!=="beauty"||beautyState.section!=="looks"||l?.type!=="image"||beautyState.guideLayer!==l.id||!beautyState.guideVisible){overlay.innerHTML="";overlay.hidden=true;return}overlay.hidden=false;overlay.innerHTML=beautyState.points.map((p,i)=>`<span style="left:${p.x/doc.w*100}%;top:${p.y/doc.h*100}%">${i+1}</span>`).join("");cursor.hidden=true}
-function showBeautyCursor(e){const c=$("beautyCursor"),l=layer();if(!c)return;if(tab!=="beauty"||beautyState.section==="looks"||!l||l.type!=="image"||!l.visible||beautyBusy){c.hidden=true;return}const p=pos(e),r=canvas.getBoundingClientRect();let diam=Math.min(l.w,l.h)*beautyState.size/100*r.width/doc.w;diam=Math.max(6,diam);c.hidden=false;c.style.left=p.x/doc.w*100+"%";c.style.top=p.y/doc.h*100+"%";c.style.width=diam+"px";c.style.height=diam+"px";c.style.borderColor=currentBeautyTool()[3]?beautyState.color:"#fff"}
-function beautyPreview(l){return beautyDraft?.id===l.id?beautyDraft.surface:null}
+function renderBeautyGuide(){smartOverlay();if(smartVisible()){$("beautyGuide").hidden=true;$("beautyCursor").hidden=true;return}const overlay=$("beautyGuide"),cursor=$("beautyCursor");if(!overlay||!cursor)return;const l=layer();if(tab!=="beauty"||beautyState.section!=="looks"||l?.type!=="image"||beautyState.guideLayer!==l.id||!beautyState.guideVisible){overlay.innerHTML="";overlay.hidden=true;return}overlay.hidden=false;overlay.innerHTML=beautyState.points.map((p,i)=>`<span style="left:${p.x/doc.w*100}%;top:${p.y/doc.h*100}%">${i+1}</span>`).join("");cursor.hidden=true}
+function showBeautyCursor(e){if(smartVisible())return;const c=$("beautyCursor"),l=layer();if(!c)return;if(tab!=="beauty"||beautyState.section==="looks"||!l||l.type!=="image"||!l.visible||beautyBusy){c.hidden=true;return}const p=pos(e),r=canvas.getBoundingClientRect();let diam=Math.min(l.w,l.h)*beautyState.size/100*r.width/doc.w;diam=Math.max(6,diam);c.hidden=false;c.style.left=p.x/doc.w*100+"%";c.style.top=p.y/doc.h*100+"%";c.style.width=diam+"px";c.style.height=diam+"px";c.style.borderColor=currentBeautyTool()[3]?beautyState.color:"#fff"}
+function beautyPreview(l){return smartPreviewFor(l)|| (beautyDraft?.id===l.id?beautyDraft.surface:null)}
 function sourcePoint(l,p,w,h){let q=toLocal(l,p);if(Math.abs(q.x)>l.w/2||Math.abs(q.y)>l.h/2)return null;let x,y;if(l.fit==="cover"){const ratio=Math.max(l.w/w,l.h/h);x=q.x/ratio+w/2;y=q.y/ratio+h/2}else{x=(q.x/l.w+.5)*w;y=(q.y/l.h+.5)*h}return x>=0&&y>=0&&x<w&&y<h?{x,y}:null}
 function beginBeautyDraft(l,src=l.src){const im=getImg(src);if(!im)return null;const originalW=im.naturalWidth||im.width,originalH=im.naturalHeight||im.height,scale=Math.min(1,6000/Math.max(originalW,originalH),Math.sqrt(36000000/(originalW*originalH)));const surface=document.createElement("canvas");surface.width=Math.max(1,Math.round(originalW*scale));surface.height=Math.max(1,Math.round(originalH*scale));let c=surface.getContext("2d",{willReadFrequently:true});c.drawImage(im,0,0,surface.width,surface.height);if(scale<1)notify("Retoque local limitado a 6000 px para preservar o desempenho.");return {id:l.id,original:l.src,surface,c,last:null,changed:false,drawing:false}}
 function rgbFromHex(h){return [parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
@@ -243,6 +258,7 @@ function paintBeauty(draft,p,tool,options={}){
 }
 function beautyFrame(){if(beautyRenderFrame)return;beautyRenderFrame=requestAnimationFrame(()=>{beautyRenderFrame=0;render()})}
 function beautyDown(e){
+ if(smartVisible()){smartChooseAt(e);return}
  if(beautyBusy)return;const l=layer();if(l?.type!=="image"||!l.visible){notify("Selecione uma fotografia visível no painel Camadas.");return}if(beautyState.section==="looks"){guidePoint(e,l);return}
  const d=beginBeautyDraft(l);if(!d){notify("Aguarde o carregamento da fotografia.");return}const p=sourcePoint(l,pos(e),d.surface.width,d.surface.height);if(!p){notify("Pinte dentro da fotografia selecionada.");return}beautyDraft=d;if(beautyState.tool==="hairRegion"){if(regionColor(d,p)){render();finishBeauty()}else{beautyDraft=null;render()}return}d.drawing=true;d.last=p;canvas.setPointerCapture(e.pointerId);paintBeauty(d,p,beautyState.tool);showBeautyCursor(e);beautyFrame()
 }
@@ -281,8 +297,293 @@ function regionColor(draft,p){
  for(let i=0;i<d.length;i+=4){const a=alpha[i+3]/255*intensity*.92;if(a<.004||!d[i+3])continue;const lum=.299*d[i]+.587*d[i+1]+.114*d[i+2],shade=.25+lum/255*1.20;for(let k=0;k<3;k++)d[i+k]=mix(d[i+k],color[k]*shade+(d[i+k]-lum)*.16,a)}
  draft.c.putImageData(img,x0,y0);draft.changed=true;beautyRevision++;return true
 }
-
-"use strict";
+</script><script>"use strict";
+/* Lúmen — automatic local masks. Photos are never sent to a model service.
+   MediaPipe Tasks Vision is loaded only as code and models, no API keys.
+   The offline detector is a conservative image-analysis fallback. */
+const SMART_REGIONS=[
+ ["skin","Rosto / pele","Suavizar e iluminar"],["lips","Lábios","Batom e gloss"],["eyes","Olhos","Cor e definição"],
+ ["cheeks","Bochechas","Blush e iluminador"],["brows","Sobrancelhas","Cor e definição"],["shadow","Pálpebras","Sombra e delineador"],
+ ["under","Olheiras","Clareamento"],["hair","Cabelo","Cor e brilho"],["clothes","Roupa","Alterar cor"],["background","Fundo","Desfocar ou escurecer"]
+];
+const SMART_EFFECTS={
+ skin:[["smooth","Suavizar pele"],["brighten","Iluminar rosto"],["even","Uniformizar tom"],["matte","Reduzir brilho"],["foundation","Base"]],
+ lips:[["lipstick","Batom"],["lipgloss","Gloss"],["lipliner","Contorno"]],
+ eyes:[["detail","Definir olhos"],["iris","Cor dos olhos"],["brighten","Iluminar olhos"]],
+ cheeks:[["blush","Blush"],["highlighter","Iluminador"],["bronzer","Bronzer"],["contour","Contorno"]],
+ brows:[["detail","Definir sobrancelhas"],["brow","Colorir sobrancelhas"]],
+ shadow:[["eyeshadow","Sombra"],["eyeliner","Delineado suave"]],
+ under:[["undereye","Suavizar olheiras"],["concealer","Corretivo"]],
+ hair:[["hairColor","Colorir cabelo"],["hairTint","Tonalizante"],["hairShine","Brilho"],["highlights","Mechas claras"],["lowLights","Mechas escuras"],["hairSmooth","Suavizar"],["hairSaturation","Intensificar cor"]],
+ clothes:[["hairColor","Colorir roupa"],["hairSaturation","Intensificar cor"],["hairDesaturate","Desaturar"]],
+ background:[["blur","Desfocar fundo"],["darken","Escurecer fundo"],["hairDesaturate","Preto e branco"],["hairColor","Tonalizar"]]
+};
+const SMART_DEFAULTS={skin:"#c49672",lips:"#a85775",eyes:"#78945d",cheeks:"#c87d88",brows:"#624035",shadow:"#916fa9",under:"#c49672",hair:"#a95532",clothes:"#5557a6",background:"#9b9aab"};
+const smart={manual:false,id:null,src:null,model:null,pending:false,phase:"",region:"skin",effect:"smooth",strength:48,color:"#c49672",show:false,preview:null,previewBase:null,frame:0,seq:0,look:null,warning:"",faceIndex:0};
+let visionLoader=null,faceLoader=null,segmentLoader=null,smartModelFailed=false;
+const smartClamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const smartDist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+const smartAvg=a=>({x:a.reduce((s,p)=>s+p.x,0)/a.length,y:a.reduce((s,p)=>s+p.y,0)/a.length});
+function smartCanvas(w,h){const c=document.createElement("canvas");c.width=w;c.height=h;return c}
+function smartTimeout(p,ms){return Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error("tempo limite")),ms))])}
+async function smartVision(){
+ if(!visionLoader)visionLoader=(async()=>{const base="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21";const api=await smartTimeout(import(base+"/vision_bundle.mjs"),12000);const files=await smartTimeout(api.FilesetResolver.forVisionTasks(base+"/wasm"),12000);return {api,files}})().catch(e=>{visionLoader=null;throw e});
+ return visionLoader;
+}
+async function smartFaceModel(){
+ if(!faceLoader)faceLoader=(async()=>{const {api,files}=await smartVision();return smartTimeout(api.FaceLandmarker.createFromOptions(files,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task",delegate:"CPU"},runningMode:"IMAGE",numFaces:4,minFaceDetectionConfidence:.45,minFacePresenceConfidence:.45,outputFaceBlendshapes:false,outputFacialTransformationMatrixes:false}),20000)})().catch(e=>{faceLoader=null;throw e});
+ return faceLoader;
+}
+async function smartSegModel(){
+ if(!segmentLoader)segmentLoader=(async()=>{const {api,files}=await smartVision();return smartTimeout(api.ImageSegmenter.createFromOptions(files,{baseOptions:{modelAssetPath:"https://storage.googleapis.com/mediapipe-models/image_segmenter/selfie_multiclass_256x256/float32/1/selfie_multiclass_256x256.tflite",delegate:"CPU"},runningMode:"IMAGE",outputCategoryMask:true,outputConfidenceMasks:false}),20000)})().catch(e=>{segmentLoader=null;throw e});
+ return segmentLoader;
+}
+/* Pure fallback: connected chromatic skin components, facial proportions and local luminance features.
+   It does not identify identity and refuses uncertain scenes instead of guessing on the whole image. */
+function smartOfflineDetect(rgba,w,h){
+ const n=w*h,skin=new Uint8Array(n),Y=new Float32Array(n),sat=new Float32Array(n);
+ for(let i=0;i<n;i++){let r=rgba[i*4],g=rgba[i*4+1],b=rgba[i*4+2],cb=128-.169*r-.331*g+.5*b,cr=128+.5*r-.419*g-.081*b;Y[i]=.299*r+.587*g+.114*b;sat[i]=r-b;
+  skin[i]=rgba[i*4+3]>150&&r>g*.98&&r-b>10&&cr>140&&cr<184&&cb>75&&cb<129&&Y[i]>25&&Y[i]<248?1:0;
+ }
+ // Close tiny holes, keep edges, label connected components.
+ const a=new Uint8Array(n);for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){let i=y*w+x,s=skin[i]+skin[i-1]+skin[i+1]+skin[i-w]+skin[i+w];a[i]=s>=3?1:0}
+ const seen=new Uint8Array(n),queue=new Int32Array(n),comps=[];
+ for(let i=0;i<n;i++){if(!a[i]||seen[i])continue;let j=0,t=1,x0=w,x1=0,y0=h,y1=0,sx=0,sy=0;queue[0]=i;seen[i]=1;
+  while(j<t){const k=queue[j++],x=k%w,y=k/w|0;sx+=x;sy+=y;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);
+   for(const q of [x>0?k-1:-1,x<w-1?k+1:-1,y>0?k-w:-1,y<h-1?k+w:-1])if(q>=0&&a[q]&&!seen[q]){queue[t++]=q;seen[q]=1}
+  }
+  const bw=x1-x0+1,bh=y1-y0+1;if(t>n*.003&&bw>10&&bh>13&&bw/bh>.35&&bw/bh<1.65&&y0<h*.78&&t/(bw*bh)>.28){
+   let score=t*Math.exp(-Math.abs(Math.log(bw/bh/.76))*.85)*(1-.28*y0/h);if(y1>=h-3)score*=.30;if(bw>w*.76||bh>h*.94)score*=.25;
+   comps.push({x0,x1,y0,y1,bw,bh,area:t,score,cx:sx/t,cy:sy/t})
+  }
+ }
+ comps.sort((a,b)=>b.score-a.score);if(!comps.length)return null;
+ const c=comps[0],rows=[];for(let y=c.y0;y<=c.y1;y++){let count=0,lo=w,hi=0;for(let x=c.x0;x<=c.x1;x++){if(a[y*w+x]){count++;lo=Math.min(lo,x);hi=Math.max(hi,x)}}rows.push({y,count,lo,hi})}
+ const mid=rows.filter(r=>r.y>c.y0+c.bh*.14&&r.y<c.y0+c.bh*.62),wide=mid.sort((x,y)=>y.count-x.count).slice(0,Math.max(3,Math.round(c.bh*.18)));if(!wide.length)return null;
+ let fw=wide.reduce((s,r)=>s+r.hi-r.lo+1,0)/wide.length,fx=wide.reduce((s,r)=>s+(r.lo+r.hi)/2,0)/wide.length;
+ if(fw<12)return null;
+ // The lower connected neck is intentionally excluded.
+ let top=c.y0+Math.max(0,c.bh*.01),fh=Math.min(c.bh,fw*1.43),bottom=top+fh;
+ // Find the eyes using dark horizontal features relative to nearby skin.
+ function eye(side){let bx=fx+side*fw*.235,by=top+fh*.35,best=-Infinity,out={x:bx,y:by};
+  for(let yy=Math.max(2,Math.round(top+fh*.23));yy<Math.min(h-2,top+fh*.47);yy++)for(let xx=Math.max(2,Math.round(bx-fw*.12));xx<Math.min(w-2,bx+fw*.12);xx++){
+   let i=yy*w+xx,rad=Math.max(2,Math.round(fw*.058)),s=0,k=0;for(let dy=-rad;dy<=rad;dy+=rad)for(let dx=-rad;dx<=rad;dx+=rad){let q=(yy+dy)*w+xx+dx;if(q>=0&&q<n){s+=Y[q];k++}}
+   let contrast=s/k-Y[i],v=contrast-0.40*Math.abs(xx-bx)-.35*Math.abs(yy-by);if(v>best){best=v;out={x:xx,y:yy}}
+  }return {...out,score:best}
+ }
+ let left=eye(-1),right=eye(1);if(Math.abs(left.y-right.y)>fh*.14){const y=(left.y+right.y)/2;left.y=y;right.y=y}
+ if(smartDist(left,right)<fw*.23||smartDist(left,right)>fw*.78){left={x:fx-fw*.23,y:top+fh*.38};right={x:fx+fw*.23,y:top+fh*.38}}
+ // Search the lower face for red/dark lip contrast; avoid neck/jaw.
+ let mouth={x:fx,y:top+fh*.76},best=-Infinity;for(let yy=Math.round(top+fh*.70);yy<Math.min(h-2,top+fh*.87);yy++){let s=0,ct=0;for(let xx=Math.max(1,Math.round(fx-fw*.22));xx<Math.min(w-1,fx+fw*.22);xx++){const i=yy*w+xx,j=i*4;let r=rgba[j],g=rgba[j+1],b=rgba[j+2],rad=Math.max(2,Math.round(fh*.05)),up=Y[Math.max(0,i-rad*w)],down=Y[Math.min(n-1,i+rad*w)];s+=(r-g)*.25+(up+down-2*Y[i])*.52;ct++}if(ct){let v=s/ct- Math.abs(yy-(top+fh*.76))*.85;if(v>best){best=v;mouth.y=yy}}}
+ const face={x:fx/w,y:(top+fh*.5)/h,rx:fw*.51/w,ry:fh*.5/h,top:top/h,bottom:bottom/h,left:{x:left.x/w,y:left.y/h},right:{x:right.x/w,y:right.y/h},mouth:{x:mouth.x/w,y:mouth.y/h},width:fw/w,height:fh/h};
+ let hair=new Uint8Array(n),hs=[];const xmin=Math.max(0,Math.floor(fx-fw*1.0)),xmax=Math.min(w-1,Math.ceil(fx+fw*1.0)),ymin=Math.max(0,Math.floor(top-fh*.36)),ymax=Math.min(h-1,Math.ceil(bottom+fh*.32));
+ // Learn hair tone from the upper and side bands, away from facial skin.
+ for(let y=ymin;y<=Math.min(ymax,top+fh*.6);y++)for(let x=xmin;x<=xmax;x++){const i=y*w+x,dx=Math.abs(x-fx)/fw,dy=(y-top)/fh;if((dy<.12&&dx<.58||dx>.51&&dx<.88)&&!a[i]&&Y[i]<160)hs.push(Y[i])}
+ hs.sort((a,b)=>a-b);const hairTone=hs[Math.floor(hs.length*.45)]??50,limit=Math.min(174,Math.max(66,hairTone+42));
+ let hairCount=0;for(let y=ymin;y<=ymax;y++)for(let x=xmin;x<=xmax;x++){let dx=(x-fx)/(fw*.54),dy=(y-(top+fh*.5))/(fh*.56),i=y*w+x;
+   let outside=dx*dx+dy*dy>1.02||y<top+fh*.10,bodyBlue=rgba[i*4+2]>rgba[i*4]+12;
+   if(outside&&!a[i]&&!bodyBlue&&Y[i]<limit&&Math.abs(x-fx)<fw*.98){hair[i]=255;hairCount++}
+ }
+ return {face,hair:hairCount>n*.002?hair:null,w,h,quality:"approximate"};
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={smartOfflineDetect};
+const SMART_MESH={
+ oval:[10,338,297,332,284,251,389,356,454,323,361,288,397,365,379,378,400,377,152,148,176,149,150,136,172,58,132,93,234,127,162,21,54,103,67,109],
+ lips:[61,146,91,181,84,17,314,405,321,375,291,409,270,269,267,0,37,39,40,185],
+ lipHole:[78,95,88,178,87,14,317,402,318,324,308,415,310,311,312,13,82,81,80,191],
+ eyeL:[33,7,163,144,145,153,154,155,133,173,157,158,159,160,161,246],
+ eyeR:[362,382,381,380,374,373,390,249,263,466,388,387,386,385,384,398],
+ browL:[70,63,105,66,107,55,65,52,53,46],
+ browR:[336,296,334,293,300,276,283,282,295,285],
+ irisL:[468,469,470,471,472],irisR:[473,474,475,476,477]
+};
+function smartEllipse(ctx,p,rx,ry,angle=0){ctx.beginPath();ctx.ellipse(p.x,p.y,Math.max(.2,rx),Math.max(.2,ry),angle,0,Math.PI*2);ctx.fill()}
+function smartPoly(ctx,pts){if(pts.length<3||pts.some(p=>!p))return;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();ctx.fill()}
+function smartMask(w,h,fn,soft=1){const raw=smartCanvas(w,h),a=raw.getContext("2d");a.fillStyle="white";fn(a);if(!soft)return raw;const out=smartCanvas(w,h),c=out.getContext("2d");c.filter=`blur(${soft}px)`;c.drawImage(raw,0,0);return out}
+function smartByteMask(bytes,w,h,soft=1){return smartMask(w,h,c=>{const d=c.createImageData(w,h);for(let i=0;i<bytes.length;i++){let k=i*4;d.data[k]=d.data[k+1]=d.data[k+2]=255;d.data[k+3]=bytes[i]}c.putImageData(d,0,0)},soft)}
+function smartMeshMasks(mesh,w,h){
+ const p=i=>({x:mesh[i].x*w,y:mesh[i].y*h}),poly=(ctx,ids)=>smartPoly(ctx,ids.map(p));
+ const oval=SMART_MESH.oval.map(p), minX=Math.min(...oval.map(q=>q.x)),maxX=Math.max(...oval.map(q=>q.x)), minY=Math.min(...oval.map(q=>q.y)),maxY=Math.max(...oval.map(q=>q.y)),fw=maxX-minX,fh=maxY-minY;
+ const eyeL=smartAvg(SMART_MESH.eyeL.map(p)),eyeR=smartAvg(SMART_MESH.eyeR.map(p)),mouth=smartAvg(SMART_MESH.lips.map(p)),center=smartAvg([p(10),p(152),p(234),p(454)]),ang=Math.atan2(eyeR.y-eyeL.y,eyeR.x-eyeL.x);
+ const masks={},soft=Math.max(.7,fw*.014),mask=(id,fn,blur=soft)=>masks[id]=smartMask(w,h,fn,blur);
+ const skinEx=c=>{c.globalCompositeOperation="destination-out";poly(c,SMART_MESH.lips);poly(c,SMART_MESH.eyeL);poly(c,SMART_MESH.eyeR);poly(c,SMART_MESH.browL);poly(c,SMART_MESH.browR);c.globalCompositeOperation="source-over"};
+ mask("skin",c=>{poly(c,SMART_MESH.oval);skinEx(c)},soft*1.6);
+ mask("lips",c=>{poly(c,SMART_MESH.lips);c.globalCompositeOperation="destination-out";poly(c,SMART_MESH.lipHole)},soft*.50);
+ mask("eyes",c=>{poly(c,SMART_MESH.eyeL);poly(c,SMART_MESH.eyeR)},soft*.5);
+ mask("iris",c=>{for(const [eye,ids] of [[eyeL,SMART_MESH.irisL],[eyeR,SMART_MESH.irisR]]){if(mesh.length>=478){const q=p(ids[0]),r=Math.max(1,smartDist(p(ids[1]),p(ids[3]))/2);smartEllipse(c,q,r*.93,r*.93)}else smartEllipse(c,eye,fw*.035,fw*.035)}},soft*.55);
+ mask("brows",c=>{poly(c,SMART_MESH.browL);poly(c,SMART_MESH.browR)},soft*.7);
+ mask("shadow",c=>{for(const [ids,eye] of [[SMART_MESH.eyeL,eyeL],[SMART_MESH.eyeR,eyeR]]){smartEllipse(c,{x:eye.x,y:eye.y-fh*.04},fw*.135,fh*.061,ang);c.globalCompositeOperation="destination-out";poly(c,ids);c.globalCompositeOperation="source-over"}},soft*1.4);
+ mask("under",c=>{for(const eye of [eyeL,eyeR])smartEllipse(c,{x:eye.x,y:eye.y+fh*.075},fw*.133,fh*.048,ang)},soft*2);
+ mask("cheeks",c=>{for(const id of [50,280])smartEllipse(c,p(id),fw*.16,fh*.10,ang)},soft*3);
+ return {masks,face:{x:center.x/w,y:center.y/h,rx:fw*.5/w,ry:fh*.5/h,left:{x:eyeL.x/w,y:eyeL.y/h},right:{x:eyeR.x/w,y:eyeR.y/h},mouth:{x:mouth.x/w,y:mouth.y/h},width:fw/w,height:fh/h}};
+}
+function smartApproxMasks(result,w,h){
+ const f=result.face,px=q=>({x:q.x*w,y:q.y*h}),cx=f.x*w,cy=f.y*h,fw=f.width*w,fh=f.height*h,L=px(f.left),R=px(f.right),M=px(f.mouth),angle=Math.atan2(R.y-L.y,R.x-L.x),so=Math.max(.8,fw*.026),masks={};
+ const mask=(id,fn,blur=so)=>masks[id]=smartMask(w,h,fn,blur);
+ mask("skin",c=>{smartEllipse(c,{x:cx,y:cy},fw*.49,fh*.49);c.globalCompositeOperation="destination-out";for(const eye of [L,R]){smartEllipse(c,eye,fw*.138,fh*.065,angle);smartEllipse(c,{x:eye.x,y:eye.y-fh*.095},fw*.135,fh*.031,angle)}smartEllipse(c,M,fw*.25,fh*.074,angle)},so*1.5);
+ mask("lips",c=>smartEllipse(c,M,fw*.218,fh*.042,angle),so*.8);
+ mask("eyes",c=>{for(const eye of [L,R])smartEllipse(c,eye,fw*.106,fh*.043,angle)},so*.6);
+ mask("iris",c=>{for(const eye of [L,R])smartEllipse(c,eye,fw*.030,fw*.030)},so*.5);
+ mask("brows",c=>{for(const eye of [L,R])smartEllipse(c,{x:eye.x,y:eye.y-fh*.083},fw*.123,fh*.021,angle)},so*.7);
+ mask("shadow",c=>{for(const eye of [L,R])smartEllipse(c,{x:eye.x,y:eye.y-fh*.043},fw*.116,fh*.036,angle)},so*1.3);
+ mask("under",c=>{for(const eye of [L,R])smartEllipse(c,{x:eye.x,y:eye.y+fh*.069},fw*.128,fh*.041,angle)},so*1.7);
+ mask("cheeks",c=>{for(const s of [-1,1])smartEllipse(c,{x:cx+s*fw*.28,y:(L.y+R.y)/2+fh*.20},fw*.135,fh*.10,angle)},so*2);
+ if(result.hair){const m=smartByteMask(result.hair,result.w,result.h,1.4);masks.hair=smartMask(w,h,c=>c.drawImage(m,0,0,w,h),1)}
+ return {masks,face:f};
+}
+function smartSegMasks(bytes,sw,sh,w,h){
+ const masks={};for(const [name,id] of [["hair",1],["clothes",4],["background",0]]){const a=new Uint8Array(bytes.length);let n=0;for(let i=0;i<a.length;i++)if(bytes[i]===id){a[i]=255;n++}if(n<a.length*.002)continue;const m=smartByteMask(a,sw,sh,1);masks[name]=smartMask(w,h,c=>c.drawImage(m,0,0,w,h),1.1)}
+ return masks;
+}
+function smartVisible(){return tab==="beauty"&&!smart.manual}
+function smartCurrent(id,seq){return smart.id===id&&smart.seq===seq&&layer()?.id===id}
+function smartUpdate(){if(smartVisible())renderTools();render()}
+function smartReset(l){smart.seq++;smart.id=l?.id||null;smart.src=l?.src||null;smart.model=null;smart.pending=false;smart.phase="";smart.warning="";smart.preview=null;smart.previewBase=null;smart.show=false;smart.look=null;smart.faceIndex=0}
+function smartSelectRegion(region){if(!SMART_EFFECTS[region])return;smartCancelPreview();smart.region=region;smart.effect=SMART_EFFECTS[region][0][0];smart.color=SMART_DEFAULTS[region];smart.strength=region==="background"?45:region==="hair"?65:48;smart.look=null;smart.show=true;renderTools();renderBeautyGuide()}
+function smartCancelPreview(){cancelAnimationFrame(smart.frame);smart.frame=0;smart.preview=null;smart.previewBase=null;if(smartVisible())render()}
+function smartEnsure(force=false){
+ const l=layer();if(l?.type!=="image")return;
+ if(smart.id!==l.id||smart.src!==l.src){smartReset(l)}
+ if((smart.model||smart.pending||smart.phase)&&!force)return;
+ smart.pending=true;smart.phase="Identificando áreas da foto…";smart.warning="";const id=l.id,seq=++smart.seq,src=l.src;
+ setTimeout(async()=>{try{
+  const im=await loadImg(src);if(!smartCurrent(id,seq))return;
+  const sw=Math.min(1,650/Math.max(im.naturalWidth,im.naturalHeight)),w=Math.max(1,Math.round(im.naturalWidth*sw)),h=Math.max(1,Math.round(im.naturalHeight*sw));
+  const input=smartCanvas(w,h),ctx=input.getContext("2d",{willReadFrequently:true});ctx.drawImage(im,0,0,w,h);
+  const smallScale=Math.min(1,480/Math.max(w,h)),fw=Math.max(1,Math.round(w*smallScale)),fh=Math.max(1,Math.round(h*smallScale)),fallback=smartCanvas(fw,fh),fc=fallback.getContext("2d",{willReadFrequently:true});fc.drawImage(input,0,0,fw,fh);
+  const approx=smartOfflineDetect(fc.getImageData(0,0,fw,fh).data,fw,fh);
+  if(approx){smart.model={...smartApproxMasks(approx,w,h),w,h,engine:"approximate",faces:[]};smart.phase="Áreas aproximadas identificadas";smartUpdate()}
+  else{smart.phase="Buscando rosto com o detector…";smartUpdate()}
+  // Offline file retains the built-in fallback, with no external connection.
+  if(location.protocol==="file:"||!navigator.onLine){smart.pending=false;smart.warning=approx?"Modo offline: confira as áreas aproximadas.":"Não encontrei um rosto com segurança. Use a marcação manual.";smartUpdate();return}
+  if(smartModelFailed&&!force){smart.pending=false;smart.warning=approx?"Detector avançado indisponível; confira a seleção aproximada.":"Não encontrei um rosto com segurança.";smartUpdate();return}
+  // Finish both analyses before replacing masks; existing previews stay stable.
+  let mesh=null,segs=null,errors=0;
+  await Promise.allSettled([
+   (async()=>{try{const f=await smartFaceModel();mesh=f.detect(input).faceLandmarks||[]}catch(e){errors++}})(),
+   (async()=>{try{const s=await smartSegModel();s.segment(input,r=>{const m=r.categoryMask;if(m)segs={bytes:new Uint8Array(m.getAsUint8Array()),w:m.width,h:m.height}})}catch(e){errors++}})()
+  ]);
+  if(!smartCurrent(id,seq))return;
+  if(mesh?.length){const faces=mesh.slice().sort((a,b)=>Math.abs(b[454].x-b[234].x)-Math.abs(a[454].x-a[234].x));smart.model={...smartMeshMasks(faces[0],w,h),w,h,faces,engine:"precise"}}
+  if(segs){if(!smart.model)smart.model={masks:{},w,h,faces:[],engine:"segmentation"};Object.assign(smart.model.masks,smartSegMasks(segs.bytes,segs.w,segs.h,w,h));smart.model.segmented=true}
+  smart.pending=false;smartModelFailed=errors===2;smart.phase=smart.model?.engine==="precise"?"Rosto identificado":smart.model?.engine==="segmentation"?"Regiões identificadas":smart.model?"Áreas aproximadas identificadas":"Nenhuma área identificada";
+  smart.warning=smart.model?.engine==="approximate"?"A detecção facial é aproximada: confira a seleção antes de aplicar.":!smart.model?"Não encontrei um rosto com segurança. Você ainda pode usar os pincéis.":errors?"Algumas regiões podem não estar disponíveis.":"";
+  if(smart.model&&!smart.model.masks[smart.region]){smart.region=SMART_REGIONS.find(r=>smart.model.masks[r[0]])?.[0]||"skin";smart.effect=SMART_EFFECTS[smart.region][0][0];smart.color=SMART_DEFAULTS[smart.region]}
+  if(smart.preview)smartBuildPreview();smartUpdate()
+ }catch(e){if(smartCurrent(id,seq)){smart.pending=false;smart.phase="Detecção indisponível";smart.warning="Tente outra fotografia ou use os pincéis avançados.";smartUpdate()}}},0)
+}
+function smartPanel(){
+ const l=layer(),photo=l?.type==="image";
+ if(!photo)return '<div class="smart-intro"><b>Edite sem precisar desenhar</b><p>Importe uma foto para identificar as áreas e editar com um clique.</p></div>'+btn("import","＋ Importar fotografia","wide")+'<button class="secondary wide" data-smart-manual>Ferramentas manuais</button>';
+ smartEnsure();
+ const model=smart.model,masks=model?.masks||{},available=Object.keys(masks).length,region=smart.region,effect=smart.effect,has=!!masks[region];
+ let html='<div class="smart-quick"><button data-smart-auto-light>Melhorar luz</button><button data-smart-filters>Filtros de um clique</button></div><div class="smart-intro"><div class="smart-status"><i class="'+(smart.pending?'working':available?'found':'')+'"></i><b>'+esc(smart.phase||"Preparando fotografia")+'</b></div><p>'+(smart.pending?"A análise local está em andamento.":available?"Escolha uma área e veja a edição na foto.":"A detecção não encontrou áreas com confiança.")+'</p>'+(model?.engine==="approximate"?'<small>Seleção aproximada • confira o contorno</small>':model?.engine==="precise"?'<small>Detecção facial por pontos</small>':'')+'</div>';
+ if(smart.warning)html+='<p class="smart-warning">'+esc(smart.warning)+'</p>';
+ if(model?.faces?.length>1)html+='<label class="smart-label">Rosto a editar</label><select id="smartFace">'+model.faces.map((_,i)=>'<option value="'+i+'" '+(i===smart.faceIndex?'selected':'')+'>Rosto '+(i+1)+'</option>').join("")+'</select>';
+ html+='<div class="smart-section-title"><b>1. Escolha a área</b><button data-smart-detect '+(smart.pending?'disabled':'')+'>Identificar de novo</button></div><div class="smart-region-grid">'+SMART_REGIONS.map(([id,name,desc])=>'<button class="smart-region '+(id===region?'active':'')+'" data-smart-region="'+id+'" '+(!masks[id]?'disabled':'')+'><b>'+esc(name)+'</b><small>'+esc(desc)+'</small></button>').join("")+'</div>';
+ if(has){
+  html+='<div class="smart-section-title"><b>2. Escolha o efeito</b><button data-smart-show>'+ (smart.show?"Ocultar área":"Ver área")+'</button></div><div class="smart-effects">'+SMART_EFFECTS[region].map(([id,name])=>'<button data-smart-effect="'+id+'" class="'+(id===effect?'active':'')+'">'+esc(name)+'</button>').join("")+'</div>';
+  if(["lipstick","lipgloss","lipliner","iris","blush","highlighter","bronzer","contour","brow","eyeshadow","eyeliner","foundation","concealer","hairColor","hairTint","highlights","lowLights"].includes(effect)){
+   const pal=region==="hair"||region==="clothes"||region==="background"?HAIR_COLORS:region==="eyes"?EYE_COLORS:region==="skin"||region==="under"?SKIN_COLORS:MAKEUP_COLORS;
+   html+='<div class="smart-section-title"><b>Cor</b><input id="smartColor" type="color" value="'+smart.color+'" aria-label="Cor personalizada"></div><div class="smart-colors">'+pal.map(([name,c])=>'<button title="'+esc(name)+'" aria-label="'+esc(name)+'" data-smart-color="'+c+'" style="--swatch:'+c+'" class="'+(c===smart.color?'active':'')+'"></button>').join("")+'</div>';
+  }
+  html+='<label class="smart-slider"><span>Intensidade <output id="smartStrengthValue">'+smart.strength+'%</output></span><input type="range" min="0" max="100" value="'+smart.strength+'" id="smartStrength" aria-label="Intensidade automática"></label><div class="smart-actions"><button data-smart-preview class="secondary">'+(smart.preview?"Atualizar prévia":"Experimentar")+'</button><button data-smart-apply class="primary">Aplicar</button></div>';
+  if(smart.preview)html+='<button data-smart-cancel class="secondary wide">Cancelar prévia</button>';
+ }
+ if(masks.lips&&masks.cheeks&&masks.shadow){html+='<div class="smart-section-title"><b>Maquiagem completa</b></div><div class="smart-looks">'+READY_MAKEUP.map(([name,desc,lip,blush,shadow],i)=>'<button data-smart-look="'+i+'" class="'+(smart.look===i?'active':'')+'"><span><i style="background:'+lip+'"></i><i style="background:'+blush+'"></i><i style="background:'+shadow+'"></i></span><b>'+esc(name)+'</b></button>').join("")+'</div>'}
+ html+='<div class="smart-bottom"><button data-smart-auto-light class="secondary wide">Melhorar iluminação da foto</button>'+btn("beauty-undo","↶ Desfazer alteração","wide")+btn("beauty-reset","Restaurar antes da beleza","wide")+'<button data-smart-manual class="secondary wide">Pincéis e ajustes avançados</button></div><small class="smart-privacy">Processamento local. Nenhuma fotografia é enviada para análise.</small>';
+ return html;
+}
+function smartMaskFor(effect,region,masks){return masks[effect==="iris"&&masks.iris?"iris":region]}
+function smartApplyEffect(surface,mask,effect,color,intensity){
+ if(!mask||intensity<=0)return;
+ const w=surface.width,h=surface.height,c=surface.getContext("2d",{willReadFrequently:true}),tmp=smartCanvas(w,h),tc=tmp.getContext("2d",{willReadFrequently:true});tc.drawImage(mask,0,0,w,h);
+ const alpha=tc.getImageData(0,0,w,h).data,im=c.getImageData(0,0,w,h),d=im.data,col=rgbFromHex(color),blurred=["smooth","even","foundation","concealer","hairSmooth","detail","blur"].includes(effect);
+ let blur=null;if(blurred){tc.clearRect(0,0,w,h);tc.filter=`blur(${effect==="blur"?Math.max(5,Math.min(32,w*.016)):Math.max(1.2,Math.min(8,w*.0038))}px)`;tc.drawImage(surface,0,0);tc.filter="none";blur=tc.getImageData(0,0,w,h).data}
+ for(let i=0;i<d.length;i+=4){
+  const a=alpha[i+3]/255*intensity;if(a<.004||d[i+3]===0)continue;
+  const r=d[i],g=d[i+1],b=d[i+2],lum=.299*r+.587*g+.114*b,orig=[r,g,b];let dest=orig.slice(),k=a;
+  switch(effect){
+  case "smooth":case "hairSmooth":dest=orig.map((v,j)=>v+(blur[i+j]-v)*Math.max(.15,1-Math.abs(blur[i+j]-v)/70));k*=.86;break;
+  case "even":dest=orig.map((v,j)=>v*.48+blur[i+j]*.52);k*=.8;break;
+  case "brighten":case "undereye":dest=orig.map(v=>v+(255-v)*(effect==="undereye"?.23:.27));break;
+  case "matte":dest=orig.map(v=>v-Math.max(0,lum-137)*.36);break;
+  case "foundation":case "concealer":dest=orig.map((v,j)=>v*.59+col[j]*(.54+lum/255*.60)*.30+blur[i+j]*.11);if(effect==="concealer")dest=dest.map(v=>v+(255-v)*.12);k*=.74;break;
+  case "detail":dest=orig.map((v,j)=>v+(v-blur[i+j])*.95);break;
+  case "blur":dest=orig.map((v,j)=>blur[i+j]);break;
+  case "darken":dest=orig.map(v=>v*.48);break;
+  case "hairDesaturate":dest=[lum,lum,lum];break;
+  case "hairSaturation":dest=orig.map(v=>lum+(v-lum)*1.65);break;
+  case "hairShine":dest=orig.map(v=>v+(255-v)*(.10+.18*lum/255));break;
+  case "hairColor":case "hairTint":case "highlights":case "lowLights":{let shade=.39+lum/255*.98;dest=col.map((v,j)=>v*shade+(orig[j]-lum)*.23);if(effect==="highlights")dest=dest.map((v,j)=>Math.max(v,orig[j]+(255-orig[j])*.19));if(effect==="lowLights")dest=dest.map((v,j)=>Math.min(v,orig[j]*.74));k*=effect==="hairTint"?.42:.84;break}
+  case "highlighter":dest=orig.map((v,j)=>v+(col[j]-v)*.29+(255-v)*.14);k*=.76;break;
+  case "lipgloss":dest=col.map((v,j)=>orig[j]*.38+v*(.57+lum/255*.53)*.62+(255-orig[j])*.10);k*=.92;break;
+  case "contour":case "bronzer":dest=col.map((v,j)=>orig[j]*.51+v*(.45+lum/255*.86)*.49);k*=.72;break;
+  case "brow":case "eyeliner":case "lipliner":dest=col.map((v,j)=>v*.82+orig[j]*.18);k*=.66;break;
+  default:dest=col.map((v,j)=>v*(.53+lum/255*.83)+(orig[j]-lum)*.17);k*=effect==="blush"||effect==="eyeshadow"?.55:.84;
+  }
+  for(let j=0;j<3;j++)d[i+j]=orig[j]+(dest[j]-orig[j])*k;
+ }
+ c.putImageData(im,0,0)
+}
+function smartSurface(l,preview){
+ const im=getImg(l.src);if(!im||!smart.model)return null;
+ const mw=im.naturalWidth||im.width,mh=im.naturalHeight||im.height,scale=Math.min(1,(preview?1500:6000)/Math.max(mw,mh),Math.sqrt((preview?2300000:24000000)/(mw*mh))),surface=smartCanvas(Math.max(1,Math.round(mw*scale)),Math.max(1,Math.round(mh*scale)));
+ surface.getContext("2d",{willReadFrequently:true}).drawImage(im,0,0,surface.width,surface.height);
+ const masks=smart.model.masks,str=smart.strength/100;
+ if(smart.look!==null){const look=READY_MAKEUP[smart.look];if(!look)return null;const [,desc,lip,blush,shadow,glow,level]=look,amount=str*level;
+  smartApplyEffect(surface,masks.skin,"smooth",glow,amount*.40);smartApplyEffect(surface,masks.lips,"lipstick",lip,amount);smartApplyEffect(surface,masks.cheeks,"blush",blush,amount);smartApplyEffect(surface,masks.shadow,"eyeshadow",shadow,amount*.88);smartApplyEffect(surface,masks.under,"undereye",glow,amount*.35);
+ }else{const mask=smartMaskFor(smart.effect,smart.region,masks);if(!mask)return null;smartApplyEffect(surface,mask,smart.effect,smart.color,str)}
+ return surface
+}
+function smartBuildPreview(){const l=layer();if(!smartVisible()||l?.id!==smart.id||l.src!==smart.src||!smart.model)return;const surface=smartSurface(l,true);if(surface){smart.preview=surface;smart.previewBase=l.src;smart.show=false;leaveOriginal();render()}}
+function smartSchedulePreview(){smart.show=false;cancelAnimationFrame(smart.frame);smart.frame=requestAnimationFrame(()=>{smart.frame=0;smartBuildPreview()})}
+function smartPreviewFor(l){return smartVisible()&&smart.preview&&smart.id===l.id&&smart.previewBase===l.src?smart.preview:null}
+async function smartApply(){
+ const l=layer();if(beautyBusy||!l||l.src!==smart.src||!smart.model)return;if(smart.strength<=0){notify("Aumente a intensidade para aplicar.");return}
+ leaveOriginal();smart.show=false;const surface=smartSurface(l,false);if(!surface)return;beautyBusy=true;
+ try{const old=l.src,src=surface.toDataURL("image/png");await loadImg(src);if(!doc.layers.includes(l)||l.src!==old)return;if(!l.originalSrc)l.originalSrc=l.src;if(!l.beautyOriginalSrc)l.beautyOriginalSrc=l.src;l.src=src;smart.src=src;smart.preview=null;smart.previewBase=null;smart.look=null;commit();notify("Edição aplicada à área selecionada.");renderTools()}catch(e){notify("Não foi possível aplicar a edição.")}finally{beautyBusy=false}
+}
+async function smartAutoLight(){const l=layer();if(l?.type!=="image"||beautyBusy)return;smartCancelPreview();leaveOriginal();const d=beginBeautyDraft(l);if(!d)return;const im=d.c.getImageData(0,0,d.surface.width,d.surface.height),data=im.data;
+ // Shadow lift protects highlights instead of blowing out the window/background.
+ for(let i=0;i<data.length;i+=4){if(!data[i+3])continue;const y=(data[i]*.299+data[i+1]*.587+data[i+2]*.114)/255,lift=255*.22*Math.sin(Math.PI*y)*Math.pow(1-y,1.05);for(let j=0;j<3;j++)data[i+j]=smartClamp(data[i+j]+lift,0,255)}
+ d.c.putImageData(im,0,0);d.changed=true;beautyDraft=d;await finishBeauty();if(layer()?.id===l.id){smart.src=l.src;renderTools()}
+}
+function smartOverlay(){
+ const o=$("smartOverlay"),l=layer();if(!o)return;if(!smartVisible()||!smart.show||original||l?.id!==smart.id||!smart.model?.masks[smart.region]){o.hidden=true;return}
+ o.hidden=false;const w=Math.max(1,Math.round(doc.w*Math.min(1,950/doc.w))),h=Math.max(1,Math.round(doc.h*w/doc.w));if(o.width!==w||o.height!==h){o.width=w;o.height=h}const c=o.getContext("2d");c.clearRect(0,0,w,h);c.save();c.scale(w/doc.w,h/doc.h);c.translate(l.x,l.y);c.rotate(l.rotation*Math.PI/180);c.scale(l.flipX?-1:1,l.flipY?-1:1);
+ const mask=smartMaskFor(smart.effect,smart.region,smart.model.masks);if(mask){const recolor=smartCanvas(mask.width,mask.height),r=recolor.getContext("2d");r.drawImage(mask,0,0);r.globalCompositeOperation="source-in";r.fillStyle="rgba(181,150,255,.55)";r.fillRect(0,0,mask.width,mask.height);drawPhoto(c,recolor,-l.w/2,-l.h/2,l.w,l.h,l.fit);}
+ c.restore()
+}
+function smartChooseAt(e){
+ const l=layer(),m=smart.model;if(!l||!m||l.id!==smart.id)return;const p=sourcePoint(l,pos(e),m.w,m.h);if(!p)return;
+ for(const region of ["lips","eyes","brows","shadow","under","cheeks","skin","hair","clothes","background"]){const mask=m.masks[region];if(mask&&mask.getContext("2d").getImageData(Math.floor(p.x),Math.floor(p.y),1,1).data[3]>90){smartSelectRegion(region);return}}
+ notify("Escolha uma das áreas identificadas no painel.")
+}
+function smartClick(e){
+ const b=e.target.closest("[data-smart-manual],[data-smart-auto],[data-smart-detect],[data-smart-region],[data-smart-effect],[data-smart-color],[data-smart-show],[data-smart-preview],[data-smart-cancel],[data-smart-apply],[data-smart-look],[data-smart-auto-light],[data-smart-filters]");if(!b)return;
+ if(b.hasAttribute("data-smart-manual")){smartCancelPreview();smart.manual=true;mode=beautyState.section==="looks"?"beauty-guide":"beauty";renderTools();renderBeautyGuide();return}
+ if(b.hasAttribute("data-smart-auto")){smart.manual=false;mode="smart";renderTools();renderBeautyGuide();return}
+ if(!smartVisible()||beautyBusy)return;
+ if(b.hasAttribute("data-smart-filters")){document.querySelector('[data-tab="filters"]').click();return}
+ if(b.hasAttribute("data-smart-detect")){smartCancelPreview();smartEnsure(true);renderTools();return}
+ if(b.dataset.smartRegion){smartSelectRegion(b.dataset.smartRegion);return}
+ if(b.hasAttribute("data-smart-show")){smart.show=!smart.show;renderTools();renderBeautyGuide();return}
+ if(b.dataset.smartEffect){smart.effect=b.dataset.smartEffect;smart.look=null;smartBuildPreview();renderTools();return}
+ if(b.dataset.smartColor){smart.color=b.dataset.smartColor;smart.look=null;smartBuildPreview();renderTools();return}
+ if(b.dataset.smartLook!==undefined){smart.look=+b.dataset.smartLook;smart.strength=85;smartBuildPreview();renderTools();return}
+ if(b.hasAttribute("data-smart-preview")){smartBuildPreview();renderTools();return}
+ if(b.hasAttribute("data-smart-cancel")){smartCancelPreview();smart.look=null;renderTools();return}
+ if(b.hasAttribute("data-smart-apply")){smartApply();return}
+ if(b.hasAttribute("data-smart-auto-light"))smartAutoLight();
+}
+function smartInput(e){
+ if(!smartVisible())return;
+ if(e.target.id==="smartStrength"){smart.strength=+e.target.value;const o=$("smartStrengthValue");if(o)o.textContent=smart.strength+"%";smartSchedulePreview()}
+ if(e.target.id==="smartColor"){smart.color=e.target.value;smart.look=null;smartSchedulePreview()}
+}
+function smartChange(e){if(e.target.id==="smartFace"&&smart.model?.faces?.length){smartCancelPreview();smart.faceIndex=+e.target.value;const m=smart.model,seg=Object.fromEntries(["hair","clothes","background"].filter(k=>m.masks[k]).map(k=>[k,m.masks[k]]));Object.assign(m,smartMeshMasks(m.faces[smart.faceIndex],m.w,m.h));Object.assign(m.masks,seg);smart.show=true;renderTools();renderBeautyGuide()}}
+</script><script>"use strict";
 const $=id=>document.getElementById(id);
 const canvas=$("canvas"),ctx=canvas.getContext("2d"),wrap=$("canvasWrap"),viewport=$("viewport");
 const clone=x=>JSON.parse(JSON.stringify(x)),uid=()=>crypto.randomUUID?.()||Date.now()+"-"+Math.random().toString(36).slice(2);
@@ -331,22 +632,24 @@ function renderSelection(){const s=$("selection"),l=layer();if(!l||!l.visible||l
 function snapshot(){return JSON.stringify(doc)}
 function commit(){doc.updated=Date.now();const snap=snapshot();if(history[index]===snap)return;history=history.slice(0,index+1);history.push(snap);if(history.length>24)history.shift();index=history.length-1;render();renderLayers();updateHistory();scheduleSave()}
 function updateHistory(){$("undo").disabled=index<=0;$("redo").disabled=index>=history.length-1}
-function restore(index2){if(beautyBusy||beautyDraft?.drawing)return;if(index2<0||index2>=history.length)return;index=index2;doc=JSON.parse(history[index]);if(!layer())selected=doc.layers.at(-1)?.id??null;$("projectName").value=doc.name;renderAll();updateHistory();scheduleSave()}
+function restore(index2){smartCancelPreview();if(beautyBusy||beautyDraft?.drawing)return;if(index2<0||index2>=history.length)return;index=index2;doc=JSON.parse(history[index]);if(!layer())selected=doc.layers.at(-1)?.id??null;$("projectName").value=doc.name;renderAll();updateHistory();scheduleSave()}
 function newHistory(){history=[snapshot()];index=0;updateHistory()}
-function select(id){selected=id;renderLayers();renderSelection();renderTools()}
+function select(id){smartCancelPreview();selected=id;renderLayers();renderSelection();renderTools()}
 function add(l){doc.started=true;doc.layers.push(l);selected=l.id;commit();renderTools();}
 function edit(patch){const l=layer();if(!l)return;Object.assign(l,patch);render();commit();renderTools()}
 function renderAll(){render();renderLayers();renderTools();$("projectName").value=doc.name}
 const icons={beauty:'<path d="M5 12a7 7 0 1 1 14 0c0 4-3 8-7 8s-7-4-7-8Z"/><path d="M9 12h.1M15 12h.1M10 15q2 2 4 0M7 7q5 3 10 0"/>',recipes:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7 15l4-4 3 3 3-5M14 7h4v4"/>',effects:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M7 8l2-2M15 16l2-2"/>',batch:'<rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12M6 16l4-4 3 3 3-3"/>',animate:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/>',import:'<path d="M4 4h16v16H4z"/><circle cx="9" cy="9" r="2"/><path d="m4 17 5-5 4 4 3-3 4 4"/>',adjust:'<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="10" cy="18" r="2" fill="currentColor"/>',filters:'<path d="m5 19 11-11 3 3L8 22zM15 2v4M13 4h4M20 15v4M18 17h4M4 3v4M2 5h4"/>',crop:'<path d="M6 2v16h16M2 6h16v16M6 18 18 6"/>',text:'<path d="M4 5h16M12 5v14M8 19h8M4 5v4M20 5v4"/>',stickers:'<circle cx="12" cy="12" r="9"/><path d="M8 14c2 4 6 4 8 0"/><path d="M9 9h.1M15 9h.1"/>',shapes:'<rect x="3" y="3" width="9" height="9" rx="1"/><circle cx="16" cy="16" r="5"/>',draw:'<path d="m4 20 1-5L17 3l4 4L9 19zM14 6l4 4"/>',collage:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M12 3v18M12 12h9"/>',retouch:'<path d="m4 15 10-10 6 6-10 10H4zM10 9l6 6M18 2v3M16.5 3.5h3"/>',canvas:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16"/>',history:'<path d="M3 12a9 9 0 1 0 2-6M3 4v5h5M12 7v5l3 2"/>'};
-const tabs=[["import","Fotos","Importar","Adicione fotografias"],["adjust","Ajustes","Ajustes","Edite em tempo real"],["filters","Filtros","Filtros","Biblioteca de cor"],["recipes","Prontos","Edições prontas","Receitas de um clique"],["beauty","Beleza","Estúdio de beleza","Rosto, maquiagem e cabelo"],["crop","Recorte","Transformar","Recorte e posição"],["text","Texto","Texto","Tipografia criativa"],["stickers","Stickers","Figurinhas","Personalize a imagem"],["shapes","Formas","Formas e molduras","Elementos gráficos"],["draw","Desenho","Desenho","Pincel livre"],["collage","Colagem","Colagens","Composições de fotos"],["retouch","Retoque","Retoque local","Ferramentas por cor"],["effects","Efeitos","Efeitos avançados","Tons e textura"],["batch","Em lote","Conversão em lote","Várias fotos de uma vez"],["animate","Animar","Animação","Crie movimento"],["canvas","Tela","Tela","Tamanho e fundo"],["history","Histórico","Histórico","Versões desta edição"]];
+const tabs=[["import","Fotos","Importar","Adicione fotografias"],["adjust","Ajustes","Ajustes","Edite em tempo real"],["filters","Filtros","Filtros","Biblioteca de cor"],["recipes","Prontos","Edições prontas","Receitas de um clique"],["beauty","Beleza","Edição inteligente","Selecione áreas automaticamente"],["crop","Recorte","Transformar","Recorte e posição"],["text","Texto","Texto","Tipografia criativa"],["stickers","Stickers","Figurinhas","Personalize a imagem"],["shapes","Formas","Formas e molduras","Elementos gráficos"],["draw","Desenho","Desenho","Pincel livre"],["collage","Colagem","Colagens","Composições de fotos"],["retouch","Retoque","Retoque local","Ferramentas por cor"],["effects","Efeitos","Efeitos avançados","Tons e textura"],["batch","Em lote","Conversão em lote","Várias fotos de uma vez"],["animate","Animar","Animação","Crie movimento"],["canvas","Tela","Tela","Tamanho e fundo"],["history","Histórico","Histórico","Versões desta edição"]];
 $("rail").innerHTML=tabs.map(([key,label])=>`<button data-tab="${key}" title="${label}"><svg viewBox="0 0 24 24" aria-hidden="true">${icons[key]}</svg>${label}</button>`).join("");
-$("rail").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){tab=b.dataset.tab;mode=tab==="draw"?"draw":tab==="beauty"?(beautyState.section==="looks"?"beauty-guide":"beauty"):"move";canvas.style.cursor=mode==="move"?"default":"crosshair";if(tab!=="beauty")$("beautyCursor").hidden=true;renderTools();document.querySelector(".toolpanel").scrollTop=0;renderSelection();renderBeautyGuide()}};
+$("rail").onclick=e=>{const b=e.target.closest("[data-tab]");if(b){if(tab==="beauty"&&b.dataset.tab!=="beauty")smartCancelPreview();tab=b.dataset.tab;if(["filters","recipes","beauty","adjust"].includes(tab))selectPhotoForEdit();mode=tab==="draw"?"draw":tab==="beauty"?(!smart.manual?"smart":beautyState.section==="looks"?"beauty-guide":"beauty"):"move";canvas.style.cursor=mode==="move"?"default":"crosshair";if(tab!=="beauty")$("beautyCursor").hidden=true;renderTools();document.querySelector(".toolpanel").scrollTop=0;renderSelection();renderBeautyGuide()}};
 const presets=FILTER_LIBRARY,recipes=EDIT_LIBRARY;
 const lookState={filters:{category:"Todos",q:"",limit:30},recipes:{category:"Todos",q:"",limit:18}};let recipeView="looks";
 function favoriteIds(){try{let ids=JSON.parse(localStorage.getItem("lumen-favorite-looks")||"[]");return Array.isArray(ids)?ids.filter(x=>typeof x==="string"):[]}catch{return []}}
 function toggleFavorite(id){let arr=favoriteIds();arr=arr.includes(id)?arr.filter(x=>x!==id):[...arr,id];try{localStorage.setItem("lumen-favorite-looks",JSON.stringify(arr))}catch{}renderLookGrid()}
 function applyStrength(l,strength){const base=defAdj(),source=l.lookBaseAdj||{...base,...l.adj};l.lookStrength=clamp(Number(strength)||0,0,150);const amount=l.lookStrength/100;for(const k of Object.keys(base)){const number=Number(source[k]??base[k]),value=Number.isFinite(number)?number:base[k];base[k]=base[k]+(value-base[k])*amount}base.grayscale=clamp(base.grayscale,0,100);base.sepia=clamp(base.sepia,0,100);base.hue=clamp(base.hue,-180,180);l.adj=base;const effects=l.lookBaseEffects||{};l.lookEffects={};if(typeof effects.tint==="string"&&/^#[0-9a-f]{6}$/i.test(effects.tint))l.lookEffects.tint=effects.tint;for(const k of effectKeys)if(effects[k])l.lookEffects[k]=clamp(Number(effects[k])*amount,0,k==="bars"?20:k==="border"?18:100)}
-function applyLook(item,isRecipe){const l=layer();if(l?.type!=="image")return;Object.assign(l,{lookBaseAdj:{...defAdj(),...item.adj},lookBaseEffects:{...(item.effects||{})},preset:item.name,lookType:isRecipe?"recipe":"filter"});applyStrength(l,100);commit();renderTools();notify(item.name+" aplicado.")}
+function leaveOriginal(){if(original){original=false;$("compare").classList.remove("active");$("compare").textContent="◐ Original"}}
+function selectPhotoForEdit(){let l=layer();if(l?.type==="image"&&l.visible)return l;const photo=doc.layers.slice().reverse().find(x=>x.type==="image"&&x.visible);if(photo){selected=photo.id;renderLayers();return photo}return null}
+function applyLook(item,isRecipe){const l=selectPhotoForEdit();if(!l){notify("Importe uma foto primeiro.");return}leaveOriginal();Object.assign(l,{lookBaseAdj:{...defAdj(),...item.adj},lookBaseEffects:{...(item.effects||{})},preset:item.name,lookType:isRecipe?"recipe":"filter"});applyStrength(l,100);commit();renderTools();notify(item.name+" aplicado.")}
 function copyLookToAll(){const l=layer();if(l?.type!=="image")return;let count=0;for(const other of doc.layers.filter(x=>x.type==="image"&&x.visible&&x.id!==l.id)){for(const k of ["adj","lookBaseAdj","lookBaseEffects","lookEffects","lookStrength","preset","lookType"])if(l[k]!==undefined)other[k]=clone(l[k]);else delete other[k];count++}commit();renderTools();notify(count?("Estilo aplicado a "+(count+1)+" fotos."):"Não há outras fotos visíveis.")}
 function lookPanel(kind){const l=layer(),isRecipe=kind==="recipes",library=isRecipe?recipes:presets,st=lookState[kind],cats=["Todos","Favoritos",...new Set(library.map(x=>x.category))];
  if(isRecipe&&recipeView==="compositions")return compositionPanel();
@@ -405,7 +708,7 @@ function newProject(w=1600,h=1000){saveDoc().catch(()=>{});doc=fresh();doc.start
 function addText(text="Seu texto",fontSize=Math.max(36,doc.w*.085)){const l=base("text",text.slice(0,40),doc.w/2,doc.h/2,doc.w*.8,fontSize*1.4);Object.assign(l,{text,font:"Arial",fontSize,color:"#222222",bold:false,italic:false,shadow:false,outline:false});add(l)}
 function poster(){if(doc.started&&doc.layers.length){notify("Abra um novo projeto para usar o modelo.");return}doc.w=1080;doc.h=1350;doc.started=true;doc.bg="#d8d0ee";doc.layers=[];const r=base("shape","Fundo gráfico",540,540,960,960);Object.assign(r,{shape:"circle",color:"#9f88c8"});doc.layers.push(r);const r2=base("shape","Ilustração",770,380,660,660);Object.assign(r2,{shape:"circle",color:"#dcb1bc"});doc.layers.push(r2);const txt=base("text","Título",540,980,950,170);Object.assign(txt,{text:"CRIE SEM MEDO",font:"Arial",fontSize:95,color:"#242131",bold:true});doc.layers.push(txt);selected=txt.id;autoFit=true;commit();renderTools()}
 function fileData(file){return new Promise((res,rej)=>{const reader=new FileReader();reader.onload=()=>res(reader.result);reader.onerror=rej;reader.readAsDataURL(file)})}
-async function importFiles(files){const list=Array.from(files).filter(f=>f.type.startsWith("image/")||/\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i.test(f.name));if(!list.length){notify("Escolha um arquivo de imagem válido.");return}notify("Carregando fotografias…");let count=0,failed=0;for(const f of list){try{let src=await fileData(f),im=await loadImg(src);const first=!doc.started&&!doc.layers.length;if(first){const mult=Math.min(1,6000/Math.max(im.naturalWidth,im.naturalHeight));doc.w=Math.max(1,Math.round(im.naturalWidth*mult));doc.h=Math.max(1,Math.round(im.naturalHeight*mult));doc.transparent=true;autoFit=true}let scale=Math.min(doc.w/im.naturalWidth,doc.h/im.naturalHeight)*(first?1:.75),l=base("image",f.name.replace(/\.[^.]+$/,""),doc.w/2,doc.h/2,im.naturalWidth*scale,im.naturalHeight*scale);Object.assign(l,{src,adj:defAdj(),preset:"Original",fit:"stretch"});doc.layers.push(l);selected=l.id;doc.started=true;count++}catch(e){failed++}}if(count){commit();renderTools()}notify(count?count+" foto(s) importada(s)"+(failed?" · "+failed+" não carregada(s)":""):"Não foi possível carregar a imagem.");$("fileInput").value=""}
+async function importFiles(files){const list=Array.from(files).filter(f=>f.type.startsWith("image/")||/\.(png|jpe?g|webp|gif|bmp|avif|svg)$/i.test(f.name));if(!list.length){notify("Escolha um arquivo de imagem válido.");return}notify("Carregando fotografias…");let count=0,failed=0;for(const f of list){try{let src=await fileData(f),im=await loadImg(src);const first=!doc.started&&!doc.layers.length;if(first){const mult=Math.min(1,6000/Math.max(im.naturalWidth,im.naturalHeight));doc.w=Math.max(1,Math.round(im.naturalWidth*mult));doc.h=Math.max(1,Math.round(im.naturalHeight*mult));doc.transparent=true;autoFit=true}let scale=Math.min(doc.w/im.naturalWidth,doc.h/im.naturalHeight)*(first?1:.75),l=base("image",f.name.replace(/\.[^.]+$/,""),doc.w/2,doc.h/2,im.naturalWidth*scale,im.naturalHeight*scale);Object.assign(l,{src,adj:defAdj(),preset:"Original",fit:"stretch"});doc.layers.push(l);selected=l.id;doc.started=true;count++}catch(e){failed++}}if(count){leaveOriginal();smartReset(layer());smart.manual=false;if(!["filters","recipes","adjust"].includes(tab)){tab="beauty";mode="smart"}canvas.style.cursor="default";commit();renderTools()}notify(count?count+" foto(s) importada(s)"+(failed?" · "+failed+" não carregada(s)":""):"Não foi possível carregar a imagem.");$("fileInput").value=""}
 function setDocSize(nw,nh,scale=false){nw=clamp(Math.round(Number(nw)||doc.w),64,6000);nh=clamp(Math.round(Number(nh)||doc.h),64,6000);let sx=nw/doc.w,sy=nh/doc.h,dx=(nw-doc.w)/2,dy=(nh-doc.h)/2;for(const l of doc.layers){if(scale){l.x*=sx;l.y*=sy;l.w*=sx;l.h*=sy;if(l.fontSize)l.fontSize*=Math.min(sx,sy);if(l.type==="draw"){l.points=l.points.map(p=>({x:p.x*sx,y:p.y*sy}));l.size*=Math.min(sx,sy)}}else{l.x+=dx;l.y+=dy}}doc.w=nw;doc.h=nh;doc.started=true;autoFit=true;commit();renderTools()}
 function ratio(a,b){let w=doc.w,h=doc.h;if(w/h>a/b)w=h*a/b;else h=w*b/a;setDocSize(w,h)}
 function collage(kind){const images=doc.layers.filter(l=>l.type==="image"&&l.visible),target={two:2,three:3,four:4,strip:3}[kind];if(images.length<target){notify("Importe pelo menos "+target+" fotografias visíveis.");return}const gap=clamp(Number($("collageGap")?.value)||0,0,Math.min(doc.w,doc.h)/10),w=doc.w,h=doc.h;let cells;
@@ -425,17 +728,17 @@ catch(e){notify("Não foi possível aplicar o retoque.")}}
 function toLocal(l,p){let x=p.x-l.x,y=p.y-l.y,a=-l.rotation*Math.PI/180;return{x:(x*Math.cos(a)-y*Math.sin(a))*(l.flipX?-1:1),y:(x*Math.sin(a)+y*Math.cos(a))*(l.flipY?-1:1)}}
 function action(a){let l=layer();if(a==="import")$("fileInput").click();else if(a==="blank")startBlank();else if(a==="story")startBlank(1080,1920);else if(a==="square")startBlank(1080,1080);else if(a==="poster")poster();else if(a==="confirm-blank"){let [w,h]=JSON.parse($("modalBody").dataset.pending||"[1600,1000]");$("modal").close();newProject(w,h)}
 else if(a==="offline"){if(location.protocol==="file:"){notify("Você já está usando a versão offline.");return}const link=document.createElement("a");link.href="lumen-offline.html";link.download="lumen-offline.html";document.body.append(link);link.click();link.remove();notify("Abra o HTML baixado no navegador quando quiser.");}else if(a==="open-project")$("projectInput").click();else if(a==="projects")openProjects();else if(a==="beauty-undo")restore(index-1);else if(a==="beauty-reset")resetBeauty();else if(a==="more-looks"){lookState[tab].limit+=30;renderLookGrid()}else if(a==="copy-look")copyLookToAll();else if(a==="save-preset")savePreset();else if(a==="reset-adjust"&&l){edit({adj:defAdj(),preset:"Original",lookType:"filter",lookBaseAdj:defAdj(),lookBaseEffects:{},lookEffects:{},lookStrength:100})}else if(a==="rotateleft"&&l)edit({rotation:((l.rotation-90+180)%360+360)%360-180});else if(a==="rotateright"&&l)edit({rotation:((l.rotation+90+180)%360+360)%360-180});else if(a==="flipx"&&l)edit({flipX:!l.flipX});else if(a==="flipy"&&l)edit({flipY:!l.flipY});else if(a.startsWith("ratio:")){let [,x,y]=a.split(":");ratio(+x,+y)}else if(a==="cropcustom"){tab="canvas";renderTools()}else if(a.startsWith("textstyle:")){const style=a.split(":")[1],styles={editorial:["EDITORIAL","Georgia","#222222",false,false],cinema:["SEU FILME","Impact","#ffffff",true,false],romantic:["Momentos especiais","Georgia","#e9b3c5",false,true],neon:["NEON","Arial","#d5a9ff",true,false],retro:["Memórias","Courier New","#c89564",true,false],signature:["Sua assinatura","Georgia","#ffffff",false,true]},[text,font,color,bold,italic]=styles[style];const m=base("text",text,doc.w/2,doc.h/2,doc.w*.9,doc.w*.15);Object.assign(m,{text,font,color,bold,italic,fontSize:doc.w*.09,shadow:style==="neon"||style==="cinema",outline:style==="neon"});add(m)}else if(a==="add-text")addText();else if(a==="heading")addText("Seu título",doc.w*.12);else if(a==="subtitle")addText("Escreva sua legenda",doc.w*.042);else if(["bold","italic","shadow","outline"].includes(a)&&l)edit({[a]:!l[a]});else if(a.startsWith("shape:")){let shape=a.split(":")[1],m=base("shape",shape==="frame"?"Moldura":"Forma");if(shape==="frame"){m.w=doc.w*.98;m.h=doc.h*.98}Object.assign(m,{shape,color:shape==="frame"?"#ffffff":"#9d82ff",thickness:Math.max(4,doc.w*.025)});add(m)}else if(a==="center-layer"&&l)edit({x:doc.w/2,y:doc.h/2});else if(a==="move-mode")setMode(mode==="draw"?"move":"draw");else if(a==="remove-mode")setMode(mode==="remove"?"move":"remove");else if(a==="replace-mode")setMode(mode==="replace"?"move":"replace");else if(["sharpen","smooth","autocontrast"].includes(a))pixelOp(a);else if(a==="tone-apply")pixelOp("tone");else if(["duotone","invert","posterize","warmtone"].includes(a))pixelOp(a);else if(a==="batch-pick")$("batchInput").click();else if(a==="batch-run")runBatch();else if(a==="anim-preview")previewAnimation();else if(a==="anim-export")exportAnimation();else if(a==="restore-source"&&l?.originalSrc){edit({src:l.originalSrc});notify("Imagem original restaurada.")}else if(a==="restore-source")notify("Não há retoques de pixels para restaurar.");else if(a==="resize-doc"||a==="expand-doc")setDocSize($("docW").value,$("docH").value,a==="resize-doc")}
-document.addEventListener("click",e=>{beautyClick(e);const b=e.target.closest("[data-action]");if(b)action(b.dataset.action);const own=e.target.closest("[data-ownpreset]");if(own&&layer()?.type==="image"){const p=ownPresets()[+own.dataset.ownpreset];if(p)applyLook(p,hasLookEffects(p.effects))}const p=e.target.closest("[data-look-index]");if(p&&layer()?.type==="image"){const lib=tab==="recipes"?recipes:presets,item=lib[+p.dataset.lookIndex];if(item)applyLook(item,tab==="recipes")}const fav=e.target.closest("[data-fav]");if(fav)toggleFavorite(fav.dataset.fav);const view=e.target.closest("[data-recipe-view]");if(view){recipeView=view.dataset.recipeView;renderTools();document.querySelector(".toolpanel").scrollTop=0}const comp=e.target.closest("[data-composition]");if(comp)createComposition(+comp.dataset.composition);const s=e.target.closest("[data-sticker]");if(s){let m=base("sticker","Figurinha "+s.dataset.sticker,doc.w/2,doc.h/2,doc.w*.22,doc.w*.22);Object.assign(m,{text:s.dataset.sticker,fontSize:doc.w*.16,font:"Arial",color:"#ffffff"});add(m)}const c=e.target.closest("[data-collage]");if(c)collage(c.dataset.collage);const h=e.target.closest("[data-history]");if(h)restore(+h.dataset.history)});
-function changeSlider(el){let k=el.dataset.sl,v=+el.value,l=layer();if(k.startsWith("beauty."))beautyState[k.slice(7)]=v;else if(k.startsWith("tone."))tone[k.slice(5)]=v;else if(k==="brushSize")brush.size=v;else if(k==="tolerance")removeTolerance=v;else if(l){if(k==="lookStrength"&&l.type==="image"){if(!l.lookBaseAdj){l.lookBaseAdj=clone(l.adj||defAdj());l.lookBaseEffects=clone(l.lookEffects||{})}applyStrength(l,v)}else if(k.startsWith("adj.")){l.adj=l.adj||defAdj();l.adj[k.slice(4)]=v;l.preset="Personalizado";l.lookBaseAdj=clone(l.adj);l.lookBaseEffects=clone(l.lookEffects||{});l.lookStrength=100}else{if(k==="fontSize"&&l.type==="text")l.h=Math.max(v*1.35,(l.text.split("\n").length)*v*1.25);l[k]=v}render()}let out=el.closest(".field")?.querySelector("[data-value]");if(out){const suffix=out.textContent.replace(/^[\d.-]+/,"");out.textContent=v+suffix}}
-document.addEventListener("input",e=>{if(e.target.id==="lookSearch"&&lookState[tab]){lookState[tab].q=e.target.value;lookState[tab].limit=30;renderLookGrid()}if(e.target.id==="beautyColor")setBeautyColor(e.target.value);if(e.target.dataset.sl)changeSlider(e.target);if(e.target.id==="brushColor")brush.color=e.target.value;if(e.target.id==="replaceColor")replaceColor=e.target.value});
-document.addEventListener("change",e=>{const el=e.target,l=layer();if(el.dataset.sl==="beauty.strength"&&tab==="beauty"&&beautyState.section==="looks"&&beautyState.lastLook!==null)applyReadyMakeup(beautyState.lastLook);if(el.id==="lookCategory"&&lookState[tab]){lookState[tab].category=el.value;lookState[tab].limit=30;renderLookGrid()}if(el.dataset.sl&&!el.dataset.sl.startsWith("beauty.")&&!el.dataset.sl.startsWith("tone.")&& !["tolerance","brushSize"].includes(el.dataset.sl)){commit();if(tab==="history")renderTools()}if(el.dataset.field&&l){let key=el.dataset.field;l[key]=el.value;if(key==="text"){l.name=el.value.slice(0,40)||"Texto";l.h=Math.max(l.fontSize*1.35,l.text.split("\n").length*l.fontSize*1.25)}commit();renderTools()}if(el.dataset.number&&l){let k=el.dataset.number,v=Number(el.value);if(Number.isFinite(v)){if(k==="w"||k==="h")v=clamp(v,1,12000);if(l.type==="sticker"&&k==="w")l.fontSize*=v/l.w;l[k]=v;commit();renderTools()}}if(el.id==="animEffect")animation.effect=el.value;if(el.id==="animDuration")animation.duration=+el.value;if(el.id==="bgColor"){doc.bg=el.value;doc.transparent=false;doc.started=true;commit();renderTools()}if(el.id==="transparent"){doc.transparent=el.checked;doc.started=true;commit()}});
+document.addEventListener("click",e=>{smartClick(e);beautyClick(e);const b=e.target.closest("[data-action]");if(b)action(b.dataset.action);const own=e.target.closest("[data-ownpreset]");if(own&&layer()?.type==="image"){const p=ownPresets()[+own.dataset.ownpreset];if(p)applyLook(p,hasLookEffects(p.effects))}const p=e.target.closest("[data-look-index]");if(p&&layer()?.type==="image"){const lib=tab==="recipes"?recipes:presets,item=lib[+p.dataset.lookIndex];if(item)applyLook(item,tab==="recipes")}const fav=e.target.closest("[data-fav]");if(fav)toggleFavorite(fav.dataset.fav);const view=e.target.closest("[data-recipe-view]");if(view){recipeView=view.dataset.recipeView;renderTools();document.querySelector(".toolpanel").scrollTop=0}const comp=e.target.closest("[data-composition]");if(comp)createComposition(+comp.dataset.composition);const s=e.target.closest("[data-sticker]");if(s){let m=base("sticker","Figurinha "+s.dataset.sticker,doc.w/2,doc.h/2,doc.w*.22,doc.w*.22);Object.assign(m,{text:s.dataset.sticker,fontSize:doc.w*.16,font:"Arial",color:"#ffffff"});add(m)}const c=e.target.closest("[data-collage]");if(c)collage(c.dataset.collage);const h=e.target.closest("[data-history]");if(h)restore(+h.dataset.history)});
+function changeSlider(el){let k=el.dataset.sl,v=+el.value,l=layer();if(k.startsWith("beauty."))beautyState[k.slice(7)]=v;else if(k.startsWith("tone."))tone[k.slice(5)]=v;else if(k==="brushSize")brush.size=v;else if(k==="tolerance")removeTolerance=v;else if(l){if(k==="lookStrength"&&l.type==="image"){leaveOriginal();if(!l.lookBaseAdj){l.lookBaseAdj=clone(l.adj||defAdj());l.lookBaseEffects=clone(l.lookEffects||{})}applyStrength(l,v)}else if(k.startsWith("adj.")){leaveOriginal();l.adj=l.adj||defAdj();l.adj[k.slice(4)]=v;l.preset="Personalizado";l.lookBaseAdj=clone(l.adj);l.lookBaseEffects=clone(l.lookEffects||{});l.lookStrength=100}else{if(k==="fontSize"&&l.type==="text")l.h=Math.max(v*1.35,(l.text.split("\n").length)*v*1.25);l[k]=v}render()}let out=el.closest(".field")?.querySelector("[data-value]");if(out){const suffix=out.textContent.replace(/^[\d.-]+/,"");out.textContent=v+suffix}}
+document.addEventListener("input",e=>{smartInput(e);if(e.target.id==="lookSearch"&&lookState[tab]){lookState[tab].q=e.target.value;lookState[tab].limit=30;renderLookGrid()}if(e.target.id==="beautyColor")setBeautyColor(e.target.value);if(e.target.dataset.sl)changeSlider(e.target);if(e.target.id==="brushColor")brush.color=e.target.value;if(e.target.id==="replaceColor")replaceColor=e.target.value});
+document.addEventListener("change",e=>{smartChange(e);const el=e.target,l=layer();if(el.dataset.sl==="beauty.strength"&&tab==="beauty"&&beautyState.section==="looks"&&beautyState.lastLook!==null)applyReadyMakeup(beautyState.lastLook);if(el.id==="lookCategory"&&lookState[tab]){lookState[tab].category=el.value;lookState[tab].limit=30;renderLookGrid()}if(el.dataset.sl&&!el.dataset.sl.startsWith("beauty.")&&!el.dataset.sl.startsWith("tone.")&& !["tolerance","brushSize"].includes(el.dataset.sl)){commit();if(tab==="history")renderTools()}if(el.dataset.field&&l){let key=el.dataset.field;l[key]=el.value;if(key==="text"){l.name=el.value.slice(0,40)||"Texto";l.h=Math.max(l.fontSize*1.35,l.text.split("\n").length*l.fontSize*1.25)}commit();renderTools()}if(el.dataset.number&&l){let k=el.dataset.number,v=Number(el.value);if(Number.isFinite(v)){if(k==="w"||k==="h")v=clamp(v,1,12000);if(l.type==="sticker"&&k==="w")l.fontSize*=v/l.w;l[k]=v;commit();renderTools()}}if(el.id==="animEffect")animation.effect=el.value;if(el.id==="animDuration")animation.duration=+el.value;if(el.id==="bgColor"){doc.bg=el.value;doc.transparent=false;doc.started=true;commit();renderTools()}if(el.id==="transparent"){doc.transparent=el.checked;doc.started=true;commit()}});
 $("layers").onclick=e=>{const eye=e.target.closest("[data-eye]");if(eye){const l=doc.layers.find(m=>m.id===eye.dataset.eye);l.visible=!l.visible;commit();return}const row=e.target.closest("[data-layer]");if(row)select(row.dataset.layer)};
 function reorder(dir){let i=doc.layers.findIndex(m=>m.id===selected),j=i+dir;if(i>=0&&j>=0&&j<doc.layers.length){[doc.layers[i],doc.layers[j]]=[doc.layers[j],doc.layers[i]];commit()}}
 function removeLayer(){if(!layer())return;doc.layers=doc.layers.filter(l=>l.id!==selected);selected=doc.layers.at(-1)?.id??null;commit();renderTools()}
 $("up").onclick=()=>reorder(1);$("down").onclick=()=>reorder(-1);$("duplicate").onclick=()=>{if(layer()){let l=clone(layer());l.id=uid();l.name+=" (cópia)";l.x+=doc.w*.03;l.y+=doc.h*.03;add(l)}};$("delete").onclick=removeLayer;
 function pos(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*doc.w/r.width,y:(e.clientY-r.top)*doc.h/r.height}}
 function hit(p){return [...doc.layers].reverse().find(l=>{if(!l.visible||l.type==="draw")return false;let q=toLocal(l,p);return Math.abs(q.x)<=l.w/2&&Math.abs(q.y)<=l.h/2})}
-canvas.addEventListener("pointerdown",e=>{if(!doc.started)return;if(tab==="beauty"){beautyDown(e);return}const p=pos(e);if(mode==="remove"||mode==="replace"){pixelOp(mode,p);return}if(mode==="draw"){let l=base("draw","Traço",doc.w/2,doc.h/2,doc.w,doc.h);Object.assign(l,{points:[{x:p.x-l.x,y:p.y-l.y}],color:brush.color,size:brush.size});doc.layers.push(l);selected=l.id;drag={kind:"draw",id:l.id};canvas.setPointerCapture(e.pointerId);render();return}const l=hit(p);if(!l){selected=null;renderLayers();renderTools();renderSelection();return}selected=l.id;drag={kind:"move",id:l.id,dx:p.x-l.x,dy:p.y-l.y};canvas.setPointerCapture(e.pointerId);renderLayers();renderTools();renderSelection()});
+canvas.addEventListener("pointerdown",e=>{if(!doc.started)return;if(tab==="beauty"){beautyDown(e);return}const p=pos(e);if(mode==="remove"||mode==="replace"){pixelOp(mode,p);return}if(mode==="draw"){let l=base("draw","Traço",doc.w/2,doc.h/2,doc.w,doc.h);Object.assign(l,{points:[{x:p.x-l.x,y:p.y-l.y}],color:brush.color,size:brush.size});doc.layers.push(l);selected=l.id;drag={kind:"draw",id:l.id};canvas.setPointerCapture(e.pointerId);render();return}const l=hit(p);if(!l){if(!["filters","recipes","adjust"].includes(tab))selected=null;renderLayers();renderTools();renderSelection();return}selected=l.id;drag={kind:"move",id:l.id,dx:p.x-l.x,dy:p.y-l.y};canvas.setPointerCapture(e.pointerId);renderLayers();renderTools();renderSelection()});
 canvas.addEventListener("pointermove",e=>{if(tab==="beauty"||beautyDraft?.drawing){beautyMove(e);return}if(!drag)return;const l=doc.layers.find(m=>m.id===drag.id),p=pos(e);if(!l)return;if(drag.kind==="move"){l.x=p.x-drag.dx;l.y=p.y-drag.dy}else if(drag.kind==="draw")l.points.push({x:p.x-l.x,y:p.y-l.y});render()});
 function endDrag(){if(drag){drag=null;commit();renderTools()}}
 canvas.addEventListener("pointerup",()=>{if(beautyDraft?.drawing)finishBeauty();else endDrag()});canvas.addEventListener("pointercancel",()=>{if(beautyDraft?.drawing)finishBeauty();else endDrag()});canvas.addEventListener("pointerleave",()=>{$("beautyCursor").hidden=true});
